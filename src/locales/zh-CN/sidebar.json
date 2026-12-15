@@ -8,14 +8,13 @@
       "auto-kick": "自动化",
       "taxi-service": "出租车服务",
       "party": "队伍",
-      "save-quests": "保存任务",
-      "daily-quests": "V-Bucks Grind",
+      "daily-quests": "Daily Quests",
+      "vbucks-tracker": "V-Bucks Tracker",
       "homebase-name": "主基地名称",
       "xp-boosts": "经验加成",
       "auto-pin-urns": "自动标记宝箱",
       "auto-llamas": "自动羊驼",
       "unlock": "解锁 SSD 奖励",
-      "custom-status": "自定义状态",
       "stw-shop": "STW 商店"
     },
     "auto-kick-status": {
@@ -27,6 +26,7 @@
     "title": "账户管理",
     "options": {
       "vbucks-information": "V币信息",
+      "custom-status": "自定义状态",
       "redeem-codes": "兑换码",
       "devices-auth": "设备授权",
       "epic-settings": "Epic 游戏设置"

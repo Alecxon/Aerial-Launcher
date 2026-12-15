@@ -8,14 +8,13 @@
       "auto-kick": "Automação",
       "taxi-service": "Serviço de Táxi",
       "party": "Grupo",
-      "save-quests": "Salvar Missões",
-      "daily-quests": "V-Bucks Grind",
+      "daily-quests": "Daily Quests",
+      "vbucks-tracker": "V-Bucks Tracker",
       "homebase-name": "Nome da Base Principal",
       "xp-boosts": "Impulsos de XP",
       "auto-pin-urns": "Fixar Urnas Automaticamente",
       "auto-llamas": "Lhamas Automáticas",
       "unlock": "Desbloquear Recompensas dos Escudos",
-      "custom-status": "Status Personalizado",
       "stw-shop": "Loja STW"
     },
     "auto-kick-status": {
@@ -27,6 +26,7 @@
     "title": "Gerenciamento de Conta",
     "options": {
       "vbucks-information": "Informações de V-Bucks",
+      "custom-status": "Status Personalizado",
       "redeem-codes": "Resgatar Códigos",
       "devices-auth": "Autenticação de Dispositivos",
       "epic-settings": "Configurações da Epic Games"

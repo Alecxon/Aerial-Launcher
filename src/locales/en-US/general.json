@@ -52,7 +52,7 @@
       }
     },
     "search-account": {
-      "label": "Search player by accountId or display name (epic, xbl or psn)",
+      "label": "Search by display name or Account ID",
       "input": {
         "placeholder": "Example: Sample"
       }
@@ -128,7 +128,7 @@
       }
     },
     "screenshot": {
-      "success": "Screenshot generated and copied to clipboard",
+      "success": "Screenshot generated and copied to the clipboard",
       "error": "Couldn't generate screenshot, please try again later"
     }
   },

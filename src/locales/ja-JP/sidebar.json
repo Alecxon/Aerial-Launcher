@@ -6,14 +6,13 @@
       "auto-kick": "オートメーション",
       "taxi-service": "タクシーサービス",
       "party": "パーティー",
-      "save-quests": "クエストを保存",
-      "daily-quests": "V-Bucks Grind",
+      "daily-quests": "Daily Quests",
+      "vbucks-tracker": "V-Bucks Tracker",
       "homebase-name": "ホームベース名",
       "xp-boosts": "XPブースト",
       "auto-pin-urns": "壺の自動ピン留め",
       "auto-llamas": "オートラマ",
       "unlock": "SSD報酬をアンロック",
-      "custom-status": "カスタムステータス",
       "stw-shop": "STWショップ"
     },
     "auto-kick-status": {
@@ -25,6 +24,7 @@
     "title": "アカウント管理",
     "options": {
       "vbucks-information": "V-Bucks情報",
+      "custom-status": "カスタムステータス",
       "redeem-codes": "コードの引き換え",
       "devices-auth": "デバイス認証",
       "epic-settings": "Epic Games設定"

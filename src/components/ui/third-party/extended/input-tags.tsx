@@ -29,6 +29,7 @@ export type SelectCustomFilter =
 const { MultiValue, Option } = components
 
 export function InputTags({
+  closeMenuOnSelect = false,
   customFilter,
   isDisabled,
   menuPortalTarget,
@@ -38,6 +39,7 @@ export function InputTags({
 
   onChange,
 }: {
+  closeMenuOnSelect?: boolean
   customFilter?: SelectCustomFilter
   isDisabled?: boolean
   menuPortalTarget?: string
@@ -117,7 +119,7 @@ export function InputTags({
         return
       }}
       filterOption={customFilter}
-      closeMenuOnSelect={false}
+      closeMenuOnSelect={closeMenuOnSelect}
       isDisabled={isDisabled}
       menuPortalTarget={$menuPortalTarget.current ?? document.body}
       menuPosition="fixed"

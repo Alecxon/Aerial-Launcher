@@ -16,10 +16,6 @@ import {
   useGetDailyQuestsData,
 } from '../../../hooks/stw-operations/daily-quests'
 import {
-  useGetSaveQuestsActions,
-  useGetSaveQuestsData,
-} from '../../../hooks/stw-operations/save-quests'
-import {
   useGetXPBoostsActions,
   useGetXPBoostsFormData,
 } from '../../../hooks/stw-operations/xpboosts'
@@ -125,9 +121,6 @@ export function useFormUpdate({ rawData }: { rawData: Tag }) {
 
   const { groupList, registerGroups } = useGetGroups()
 
-  const saveQuestsData = useGetSaveQuestsData()
-  const { rawSaveQuestsUpdateTags } = useGetSaveQuestsActions()
-
   const dailyQuestsData = useGetDailyQuestsData()
   const { rawDailyQuestsUpdateTags } = useGetDailyQuestsActions()
 
@@ -200,11 +193,6 @@ export function useFormUpdate({ rawData }: { rawData: Tag }) {
 
     registerGroups(newGroups)
 
-    rawSaveQuestsUpdateTags(
-      saveQuestsData.selectedTags.map((currentTag) =>
-        currentTag === rawData.name ? newData.name : currentTag
-      )
-    )
     rawDailyQuestsUpdateTags(
       dailyQuestsData.selectedTags.map((currentTag) =>
         currentTag === rawData.name ? newData.name : currentTag
@@ -243,11 +231,6 @@ export function useFormUpdate({ rawData }: { rawData: Tag }) {
 
     registerGroups(newGroups)
 
-    rawSaveQuestsUpdateTags(
-      saveQuestsData.selectedTags.filter(
-        (currentTag) => currentTag !== tagName
-      )
-    )
     rawDailyQuestsUpdateTags(
       dailyQuestsData.selectedTags.filter(
         (currentTag) => currentTag !== tagName

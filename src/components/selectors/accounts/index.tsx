@@ -71,6 +71,7 @@ export function AccountSelectors({
           onChange={onUpdateTags ?? (() => {})}
           isDisabled={isDisabled}
           customFilter={customFilters?.tags}
+          closeMenuOnSelect
         />
       </div>
     </div>

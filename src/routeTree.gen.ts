@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExplorerProfilesRouteRouteImport } from './routes/explorer-profiles/route'
 import { Route as GamesLauncherRouteRouteImport } from './routes/games-launcher/route'
 import { Route as SettingsRouteRouteImport } from './routes/settings/route'
+import { Route as AccountManagementCustomStatusRouteRouteImport } from './routes/account-management/custom-status/route'
 import { Route as AccountManagementDevicesAuthRouteRouteImport } from './routes/account-management/devices-auth/route'
 import { Route as AccountManagementEpicGamesSettingsRouteRouteImport } from './routes/account-management/epic-games-settings/route'
 import { Route as AccountManagementEulaRouteRouteImport } from './routes/account-management/eula/route'
@@ -27,15 +28,14 @@ import { Route as AdvancedModeWorldInfoRouteRouteImport } from './routes/advance
 import { Route as InformationCreditsRouteRouteImport } from './routes/information/credits/route'
 import { Route as StwOperationsAutoLlamasRouteRouteImport } from './routes/stw-operations/auto-llamas/route'
 import { Route as StwOperationsAutomationRouteRouteImport } from './routes/stw-operations/automation/route'
-import { Route as StwOperationsCustomStatusRouteRouteImport } from './routes/stw-operations/custom-status/route'
 import { Route as StwOperationsDailyQuestsRouteRouteImport } from './routes/stw-operations/daily-quests/route'
 import { Route as StwOperationsHomebaseNameRouteRouteImport } from './routes/stw-operations/homebase-name/route'
 import { Route as StwOperationsPartyRouteRouteImport } from './routes/stw-operations/party/route'
-import { Route as StwOperationsSaveQuestsRouteRouteImport } from './routes/stw-operations/save-quests/route'
 import { Route as StwOperationsStwShopRouteRouteImport } from './routes/stw-operations/stw-shop/route'
 import { Route as StwOperationsTaxiServiceRouteRouteImport } from './routes/stw-operations/taxi-service/route'
 import { Route as StwOperationsUnlockRouteRouteImport } from './routes/stw-operations/unlock/route'
 import { Route as StwOperationsUrnsRouteRouteImport } from './routes/stw-operations/urns/route'
+import { Route as StwOperationsVbucksTrackerRouteRouteImport } from './routes/stw-operations/vbucks-tracker/route'
 import { Route as StwOperationsXpboostsRouteRouteImport } from './routes/stw-operations/xpboosts/route'
 import { Route as AccountsAddTypeRouteImport } from './routes/accounts/add/$type'
 
@@ -59,6 +59,12 @@ const SettingsRouteRoute = SettingsRouteRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountManagementCustomStatusRouteRoute =
+  AccountManagementCustomStatusRouteRouteImport.update({
+    id: '/account-management/custom-status',
+    path: '/account-management/custom-status',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AccountManagementDevicesAuthRouteRoute =
   AccountManagementDevicesAuthRouteRouteImport.update({
     id: '/account-management/devices-auth',
@@ -141,12 +147,6 @@ const StwOperationsAutomationRouteRoute =
     path: '/stw-operations/automation',
     getParentRoute: () => rootRouteImport,
   } as any)
-const StwOperationsCustomStatusRouteRoute =
-  StwOperationsCustomStatusRouteRouteImport.update({
-    id: '/stw-operations/custom-status',
-    path: '/stw-operations/custom-status',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const StwOperationsDailyQuestsRouteRoute =
   StwOperationsDailyQuestsRouteRouteImport.update({
     id: '/stw-operations/daily-quests',
@@ -164,12 +164,6 @@ const StwOperationsPartyRouteRoute = StwOperationsPartyRouteRouteImport.update({
   path: '/stw-operations/party',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StwOperationsSaveQuestsRouteRoute =
-  StwOperationsSaveQuestsRouteRouteImport.update({
-    id: '/stw-operations/save-quests',
-    path: '/stw-operations/save-quests',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const StwOperationsStwShopRouteRoute =
   StwOperationsStwShopRouteRouteImport.update({
     id: '/stw-operations/stw-shop',
@@ -193,6 +187,12 @@ const StwOperationsUrnsRouteRoute = StwOperationsUrnsRouteRouteImport.update({
   path: '/stw-operations/urns',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StwOperationsVbucksTrackerRouteRoute =
+  StwOperationsVbucksTrackerRouteRouteImport.update({
+    id: '/stw-operations/vbucks-tracker',
+    path: '/stw-operations/vbucks-tracker',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const StwOperationsXpboostsRouteRoute =
   StwOperationsXpboostsRouteRouteImport.update({
     id: '/stw-operations/xpboosts',
@@ -210,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/explorer-profiles': typeof ExplorerProfilesRouteRoute
   '/games-launcher': typeof GamesLauncherRouteRoute
   '/settings': typeof SettingsRouteRoute
+  '/account-management/custom-status': typeof AccountManagementCustomStatusRouteRoute
   '/account-management/devices-auth': typeof AccountManagementDevicesAuthRouteRoute
   '/account-management/epic-games-settings': typeof AccountManagementEpicGamesSettingsRouteRoute
   '/account-management/eula': typeof AccountManagementEulaRouteRoute
@@ -224,15 +225,14 @@ export interface FileRoutesByFullPath {
   '/information/credits': typeof InformationCreditsRouteRoute
   '/stw-operations/auto-llamas': typeof StwOperationsAutoLlamasRouteRoute
   '/stw-operations/automation': typeof StwOperationsAutomationRouteRoute
-  '/stw-operations/custom-status': typeof StwOperationsCustomStatusRouteRoute
   '/stw-operations/daily-quests': typeof StwOperationsDailyQuestsRouteRoute
   '/stw-operations/homebase-name': typeof StwOperationsHomebaseNameRouteRoute
   '/stw-operations/party': typeof StwOperationsPartyRouteRoute
-  '/stw-operations/save-quests': typeof StwOperationsSaveQuestsRouteRoute
   '/stw-operations/stw-shop': typeof StwOperationsStwShopRouteRoute
   '/stw-operations/taxi-service': typeof StwOperationsTaxiServiceRouteRoute
   '/stw-operations/unlock': typeof StwOperationsUnlockRouteRoute
   '/stw-operations/urns': typeof StwOperationsUrnsRouteRoute
+  '/stw-operations/vbucks-tracker': typeof StwOperationsVbucksTrackerRouteRoute
   '/stw-operations/xpboosts': typeof StwOperationsXpboostsRouteRoute
   '/accounts/add/$type': typeof AccountsAddTypeRoute
 }
@@ -241,6 +241,7 @@ export interface FileRoutesByTo {
   '/explorer-profiles': typeof ExplorerProfilesRouteRoute
   '/games-launcher': typeof GamesLauncherRouteRoute
   '/settings': typeof SettingsRouteRoute
+  '/account-management/custom-status': typeof AccountManagementCustomStatusRouteRoute
   '/account-management/devices-auth': typeof AccountManagementDevicesAuthRouteRoute
   '/account-management/epic-games-settings': typeof AccountManagementEpicGamesSettingsRouteRoute
   '/account-management/eula': typeof AccountManagementEulaRouteRoute
@@ -255,15 +256,14 @@ export interface FileRoutesByTo {
   '/information/credits': typeof InformationCreditsRouteRoute
   '/stw-operations/auto-llamas': typeof StwOperationsAutoLlamasRouteRoute
   '/stw-operations/automation': typeof StwOperationsAutomationRouteRoute
-  '/stw-operations/custom-status': typeof StwOperationsCustomStatusRouteRoute
   '/stw-operations/daily-quests': typeof StwOperationsDailyQuestsRouteRoute
   '/stw-operations/homebase-name': typeof StwOperationsHomebaseNameRouteRoute
   '/stw-operations/party': typeof StwOperationsPartyRouteRoute
-  '/stw-operations/save-quests': typeof StwOperationsSaveQuestsRouteRoute
   '/stw-operations/stw-shop': typeof StwOperationsStwShopRouteRoute
   '/stw-operations/taxi-service': typeof StwOperationsTaxiServiceRouteRoute
   '/stw-operations/unlock': typeof StwOperationsUnlockRouteRoute
   '/stw-operations/urns': typeof StwOperationsUrnsRouteRoute
+  '/stw-operations/vbucks-tracker': typeof StwOperationsVbucksTrackerRouteRoute
   '/stw-operations/xpboosts': typeof StwOperationsXpboostsRouteRoute
   '/accounts/add/$type': typeof AccountsAddTypeRoute
 }
@@ -273,6 +273,7 @@ export interface FileRoutesById {
   '/explorer-profiles': typeof ExplorerProfilesRouteRoute
   '/games-launcher': typeof GamesLauncherRouteRoute
   '/settings': typeof SettingsRouteRoute
+  '/account-management/custom-status': typeof AccountManagementCustomStatusRouteRoute
   '/account-management/devices-auth': typeof AccountManagementDevicesAuthRouteRoute
   '/account-management/epic-games-settings': typeof AccountManagementEpicGamesSettingsRouteRoute
   '/account-management/eula': typeof AccountManagementEulaRouteRoute
@@ -287,15 +288,14 @@ export interface FileRoutesById {
   '/information/credits': typeof InformationCreditsRouteRoute
   '/stw-operations/auto-llamas': typeof StwOperationsAutoLlamasRouteRoute
   '/stw-operations/automation': typeof StwOperationsAutomationRouteRoute
-  '/stw-operations/custom-status': typeof StwOperationsCustomStatusRouteRoute
   '/stw-operations/daily-quests': typeof StwOperationsDailyQuestsRouteRoute
   '/stw-operations/homebase-name': typeof StwOperationsHomebaseNameRouteRoute
   '/stw-operations/party': typeof StwOperationsPartyRouteRoute
-  '/stw-operations/save-quests': typeof StwOperationsSaveQuestsRouteRoute
   '/stw-operations/stw-shop': typeof StwOperationsStwShopRouteRoute
   '/stw-operations/taxi-service': typeof StwOperationsTaxiServiceRouteRoute
   '/stw-operations/unlock': typeof StwOperationsUnlockRouteRoute
   '/stw-operations/urns': typeof StwOperationsUrnsRouteRoute
+  '/stw-operations/vbucks-tracker': typeof StwOperationsVbucksTrackerRouteRoute
   '/stw-operations/xpboosts': typeof StwOperationsXpboostsRouteRoute
   '/accounts/add/$type': typeof AccountsAddTypeRoute
 }
@@ -306,6 +306,7 @@ export interface FileRouteTypes {
     | '/explorer-profiles'
     | '/games-launcher'
     | '/settings'
+    | '/account-management/custom-status'
     | '/account-management/devices-auth'
     | '/account-management/epic-games-settings'
     | '/account-management/eula'
@@ -320,15 +321,14 @@ export interface FileRouteTypes {
     | '/information/credits'
     | '/stw-operations/auto-llamas'
     | '/stw-operations/automation'
-    | '/stw-operations/custom-status'
     | '/stw-operations/daily-quests'
     | '/stw-operations/homebase-name'
     | '/stw-operations/party'
-    | '/stw-operations/save-quests'
     | '/stw-operations/stw-shop'
     | '/stw-operations/taxi-service'
     | '/stw-operations/unlock'
     | '/stw-operations/urns'
+    | '/stw-operations/vbucks-tracker'
     | '/stw-operations/xpboosts'
     | '/accounts/add/$type'
   fileRoutesByTo: FileRoutesByTo
@@ -337,6 +337,7 @@ export interface FileRouteTypes {
     | '/explorer-profiles'
     | '/games-launcher'
     | '/settings'
+    | '/account-management/custom-status'
     | '/account-management/devices-auth'
     | '/account-management/epic-games-settings'
     | '/account-management/eula'
@@ -351,15 +352,14 @@ export interface FileRouteTypes {
     | '/information/credits'
     | '/stw-operations/auto-llamas'
     | '/stw-operations/automation'
-    | '/stw-operations/custom-status'
     | '/stw-operations/daily-quests'
     | '/stw-operations/homebase-name'
     | '/stw-operations/party'
-    | '/stw-operations/save-quests'
     | '/stw-operations/stw-shop'
     | '/stw-operations/taxi-service'
     | '/stw-operations/unlock'
     | '/stw-operations/urns'
+    | '/stw-operations/vbucks-tracker'
     | '/stw-operations/xpboosts'
     | '/accounts/add/$type'
   id:
@@ -368,6 +368,7 @@ export interface FileRouteTypes {
     | '/explorer-profiles'
     | '/games-launcher'
     | '/settings'
+    | '/account-management/custom-status'
     | '/account-management/devices-auth'
     | '/account-management/epic-games-settings'
     | '/account-management/eula'
@@ -382,15 +383,14 @@ export interface FileRouteTypes {
     | '/information/credits'
     | '/stw-operations/auto-llamas'
     | '/stw-operations/automation'
-    | '/stw-operations/custom-status'
     | '/stw-operations/daily-quests'
     | '/stw-operations/homebase-name'
     | '/stw-operations/party'
-    | '/stw-operations/save-quests'
     | '/stw-operations/stw-shop'
     | '/stw-operations/taxi-service'
     | '/stw-operations/unlock'
     | '/stw-operations/urns'
+    | '/stw-operations/vbucks-tracker'
     | '/stw-operations/xpboosts'
     | '/accounts/add/$type'
   fileRoutesById: FileRoutesById
@@ -400,6 +400,7 @@ export interface RootRouteChildren {
   ExplorerProfilesRouteRoute: typeof ExplorerProfilesRouteRoute
   GamesLauncherRouteRoute: typeof GamesLauncherRouteRoute
   SettingsRouteRoute: typeof SettingsRouteRoute
+  AccountManagementCustomStatusRouteRoute: typeof AccountManagementCustomStatusRouteRoute
   AccountManagementDevicesAuthRouteRoute: typeof AccountManagementDevicesAuthRouteRoute
   AccountManagementEpicGamesSettingsRouteRoute: typeof AccountManagementEpicGamesSettingsRouteRoute
   AccountManagementEulaRouteRoute: typeof AccountManagementEulaRouteRoute
@@ -414,15 +415,14 @@ export interface RootRouteChildren {
   InformationCreditsRouteRoute: typeof InformationCreditsRouteRoute
   StwOperationsAutoLlamasRouteRoute: typeof StwOperationsAutoLlamasRouteRoute
   StwOperationsAutomationRouteRoute: typeof StwOperationsAutomationRouteRoute
-  StwOperationsCustomStatusRouteRoute: typeof StwOperationsCustomStatusRouteRoute
   StwOperationsDailyQuestsRouteRoute: typeof StwOperationsDailyQuestsRouteRoute
   StwOperationsHomebaseNameRouteRoute: typeof StwOperationsHomebaseNameRouteRoute
   StwOperationsPartyRouteRoute: typeof StwOperationsPartyRouteRoute
-  StwOperationsSaveQuestsRouteRoute: typeof StwOperationsSaveQuestsRouteRoute
   StwOperationsStwShopRouteRoute: typeof StwOperationsStwShopRouteRoute
   StwOperationsTaxiServiceRouteRoute: typeof StwOperationsTaxiServiceRouteRoute
   StwOperationsUnlockRouteRoute: typeof StwOperationsUnlockRouteRoute
   StwOperationsUrnsRouteRoute: typeof StwOperationsUrnsRouteRoute
+  StwOperationsVbucksTrackerRouteRoute: typeof StwOperationsVbucksTrackerRouteRoute
   StwOperationsXpboostsRouteRoute: typeof StwOperationsXpboostsRouteRoute
   AccountsAddTypeRoute: typeof AccountsAddTypeRoute
 }
@@ -455,6 +455,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account-management/custom-status': {
+      id: '/account-management/custom-status'
+      path: '/account-management/custom-status'
+      fullPath: '/account-management/custom-status'
+      preLoaderRoute: typeof AccountManagementCustomStatusRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account-management/devices-auth': {
@@ -555,13 +562,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StwOperationsAutomationRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/stw-operations/custom-status': {
-      id: '/stw-operations/custom-status'
-      path: '/stw-operations/custom-status'
-      fullPath: '/stw-operations/custom-status'
-      preLoaderRoute: typeof StwOperationsCustomStatusRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/stw-operations/daily-quests': {
       id: '/stw-operations/daily-quests'
       path: '/stw-operations/daily-quests'
@@ -581,13 +581,6 @@ declare module '@tanstack/react-router' {
       path: '/stw-operations/party'
       fullPath: '/stw-operations/party'
       preLoaderRoute: typeof StwOperationsPartyRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/stw-operations/save-quests': {
-      id: '/stw-operations/save-quests'
-      path: '/stw-operations/save-quests'
-      fullPath: '/stw-operations/save-quests'
-      preLoaderRoute: typeof StwOperationsSaveQuestsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stw-operations/stw-shop': {
@@ -618,6 +611,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StwOperationsUrnsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stw-operations/vbucks-tracker': {
+      id: '/stw-operations/vbucks-tracker'
+      path: '/stw-operations/vbucks-tracker'
+      fullPath: '/stw-operations/vbucks-tracker'
+      preLoaderRoute: typeof StwOperationsVbucksTrackerRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stw-operations/xpboosts': {
       id: '/stw-operations/xpboosts'
       path: '/stw-operations/xpboosts'
@@ -640,6 +640,8 @@ const rootRouteChildren: RootRouteChildren = {
   ExplorerProfilesRouteRoute: ExplorerProfilesRouteRoute,
   GamesLauncherRouteRoute: GamesLauncherRouteRoute,
   SettingsRouteRoute: SettingsRouteRoute,
+  AccountManagementCustomStatusRouteRoute:
+    AccountManagementCustomStatusRouteRoute,
   AccountManagementDevicesAuthRouteRoute:
     AccountManagementDevicesAuthRouteRoute,
   AccountManagementEpicGamesSettingsRouteRoute:
@@ -662,15 +664,14 @@ const rootRouteChildren: RootRouteChildren = {
   InformationCreditsRouteRoute: InformationCreditsRouteRoute,
   StwOperationsAutoLlamasRouteRoute: StwOperationsAutoLlamasRouteRoute,
   StwOperationsAutomationRouteRoute: StwOperationsAutomationRouteRoute,
-  StwOperationsCustomStatusRouteRoute: StwOperationsCustomStatusRouteRoute,
   StwOperationsDailyQuestsRouteRoute: StwOperationsDailyQuestsRouteRoute,
   StwOperationsHomebaseNameRouteRoute: StwOperationsHomebaseNameRouteRoute,
   StwOperationsPartyRouteRoute: StwOperationsPartyRouteRoute,
-  StwOperationsSaveQuestsRouteRoute: StwOperationsSaveQuestsRouteRoute,
   StwOperationsStwShopRouteRoute: StwOperationsStwShopRouteRoute,
   StwOperationsTaxiServiceRouteRoute: StwOperationsTaxiServiceRouteRoute,
   StwOperationsUnlockRouteRoute: StwOperationsUnlockRouteRoute,
   StwOperationsUrnsRouteRoute: StwOperationsUrnsRouteRoute,
+  StwOperationsVbucksTrackerRouteRoute: StwOperationsVbucksTrackerRouteRoute,
   StwOperationsXpboostsRouteRoute: StwOperationsXpboostsRouteRoute,
   AccountsAddTypeRoute: AccountsAddTypeRoute,
 }

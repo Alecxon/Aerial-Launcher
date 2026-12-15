@@ -8,14 +8,13 @@
       "auto-kick": "Automazione",
       "taxi-service": "Servizio Taxi",
       "party": "Party",
-      "save-quests": "Salva Sfide",
-      "daily-quests": "V-Bucks Grind",
+      "daily-quests": "Daily Quests",
+      "vbucks-tracker": "V-Bucks Tracker",
       "homebase-name": "Nome Casabase",
       "xp-boosts": "Incrementi PE",
       "auto-pin-urns": "Auto-fissa Rovine",
       "auto-llamas": "Auto-lama",
       "unlock": "Sblocca Ricompense SSD",
-      "custom-status": "Stato Personalizzato",
       "stw-shop": "Negozio STW"
     },
     "auto-kick-status": {
@@ -27,6 +26,7 @@
     "title": "Gestione Account",
     "options": {
       "vbucks-information": "Informazioni V-Bucks",
+      "custom-status": "Stato Personalizzato",
       "redeem-codes": "Riscatta Codici",
       "devices-auth": "Autorizzazione Dispositivi",
       "epic-settings": "Impostazioni Epic Games"

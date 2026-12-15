@@ -9,14 +9,13 @@
       "auto-kick": "Automation",
       "taxi-service": "Taxi Service",
       "party": "Party",
-      "save-quests": "Save Quests",
-      "daily-quests": "V-Bucks Grind",
+      "daily-quests": "Daily Quests",
+      "vbucks-tracker": "V-Bucks Tracker",
       "homebase-name": "Homebase Name",
       "xp-boosts": "XP Boosts",
-      "auto-pin-urns": "Auto-pin Urns",
-      "auto-llamas": "Auto-llamas",
+      "auto-pin-urns": "Auto-Pin Urns",
+      "auto-llamas": "Auto-Llamas",
       "unlock": "Unlock SSD Rewards",
-      "custom-status": "Custom Status",
       "stw-shop": "STW Shop"
     },
     "auto-kick-status": {
@@ -28,16 +27,17 @@
     "title": "Account Management",
     "options": {
       "vbucks-information": "V-Bucks Information",
-      "friends-management": "Friends Management",
+      "friends-management": "Friends",
+      "custom-status": "Custom Status",
       "redeem-codes": "Redeem Codes",
-      "devices-auth": "Devices Auth",
+      "devices-auth": "Device Auths",
       "epic-settings": "Epic Games Settings"
     }
   },
   "advanced-mode": {
     "title": "Advanced Mode",
     "options": {
-      "matchmaking-track": "Matchmaking Track",
+      "matchmaking-track": "Matchmaking Info",
       "world-info": "World Info",
       "keyboard-bindings": "Keyboard Binding",
       "account-inspector": "Account Inspector"
@@ -47,6 +47,7 @@
     "title": "My Accounts",
     "options": {
       "show-total-accounts": "Show Total Accounts",
+      "add": "Add Account",
       "auth": "Authorization Code",
       "exchange": "Exchange Code",
       "device": "Device Auth",

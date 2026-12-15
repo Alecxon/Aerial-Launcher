@@ -30,9 +30,7 @@ export type BackgroundStyle = (typeof backgroundStyles)[number]
 export const sidebarSections = [
   'currentAlerts',
   'stwOperations',
-  'explorerProfiles',
   'accountManagement',
-  'gamesLauncher',
   'advancedMode',
 ] as const
 

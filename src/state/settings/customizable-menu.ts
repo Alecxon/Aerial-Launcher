@@ -16,7 +16,6 @@ export const customizableMenuSettingsRelations: Record<
   keyof Pick<
     CustomizableMenuSettings,
     | 'currentAlerts'
-    | 'gamesLauncher'
     | 'stwOperations'
     | 'accountManagement'
     | 'advancedMode'
@@ -26,7 +25,6 @@ export const customizableMenuSettingsRelations: Record<
     keyof Omit<
       CustomizableMenuSettings,
       | 'currentAlerts'
-      | 'gamesLauncher'
       | 'stwOperations'
       | 'accountManagement'
       | 'advancedMode'
@@ -35,41 +33,35 @@ export const customizableMenuSettingsRelations: Record<
   >
 > = {
   currentAlerts: [],
-  gamesLauncher: [],
   stwOperations: [
+    'vbucksTracker',
+    'dailyQuests',
+    'stwShop',
+    'party',
     'autoKick',
     'taxiService',
-    'party',
-    'saveQuests',
-    'dailyQuests',
     'homebaseName',
     'xpBoosts',
-    'autoPinUrns',
-    'autoLlamas',
     'unlock',
-    'customStatus',
-    'stwShop',
   ],
   accountManagement: [
     'vbucksInformation',
     'friendsManagement',
+    'customStatus',
     'redeemCodes',
     'devicesAuth',
     'epicGamesSettings',
     'eula',
   ],
   advancedMode: [
+    'gamesLauncher',
+    'explorerProfiles',
+    'accountInspector',
     'matchmakingTrack',
     'worldInfo',
-    'accountInspector',
     'keyboardBindings',
   ],
-  myAccounts: [
-    'authorizationCode',
-    'exchangeCode',
-    'deviceAuth',
-    'removeAccount',
-  ],
+  myAccounts: ['authorizationCode', 'removeAccount'],
 }
 
 export const useCustomizableMenuSettingsStore =

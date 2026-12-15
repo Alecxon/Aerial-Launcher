@@ -67,12 +67,10 @@ export const customizableMenuSettingsSchema = z
     autoKick: z.boolean().default(true),
     taxiService: z.boolean().default(true),
     party: z.boolean().default(true),
-    saveQuests: z.boolean().default(true),
     dailyQuests: z.boolean().default(true),
+    vbucksTracker: z.boolean().default(true),
     homebaseName: z.boolean().default(true),
     xpBoosts: z.boolean().default(true),
-    autoPinUrns: z.boolean().default(true),
-    autoLlamas: z.boolean().default(true),
     unlock: z.boolean().default(false),
     customStatus: z.boolean().default(true),
     stwShop: z.boolean().default(true),
@@ -94,8 +92,6 @@ export const customizableMenuSettingsSchema = z
     myAccounts: z.boolean().default(true),
     showTotalAccounts: z.boolean().default(true),
     authorizationCode: z.boolean().default(true),
-    exchangeCode: z.boolean().default(true),
-    deviceAuth: z.boolean().default(true),
     removeAccount: z.boolean().default(true),
   })
   .partial()

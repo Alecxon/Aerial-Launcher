@@ -94,8 +94,8 @@ function loadSavedHomeSections(): string[] {
 function useResponsiveColumns() {
   const getCols = () => {
     if (typeof window === 'undefined') return 1
-    if (window.innerWidth >= 1440) return 3
-    if (window.innerWidth >= 1024) return 2
+    if (window.innerWidth >= 1600) return 3
+    if (window.innerWidth >= 1100) return 2
     return 1
   }
 
@@ -352,7 +352,7 @@ export function HomeAlerts() {
       </div>
 
       {loading.isFetching ? (
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 min-[1440px]:grid-cols-3 gap-6">
+        <div className="mt-6 grid grid-cols-1 min-[1100px]:grid-cols-2 min-[1600px]:grid-cols-3 gap-6">
           <LoadingMissions
             total={3}
             section
@@ -379,7 +379,7 @@ export function HomeAlerts() {
           className={cn(
             'mt-2 grid gap-6 items-start',
             activeColumnCount === 1
-              ? 'grid-cols-1 max-w-xl'
+              ? 'grid-cols-1 max-w-2xl mx-auto'
               : activeColumnCount === 2
                 ? 'grid-cols-2'
                 : 'grid-cols-3',

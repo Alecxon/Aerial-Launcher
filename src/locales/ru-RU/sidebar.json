@@ -8,14 +8,13 @@
       "auto-kick": "Автоматизация",
       "taxi-service": "Такси Сервис",
       "party": "Управление Группой",
-      "save-quests": "Сохранить Квесты",
-      "daily-quests": "V-Bucks Grind",
+      "daily-quests": "Daily Quests",
+      "vbucks-tracker": "V-Bucks Tracker",
       "homebase-name": "Имя Главной Базы",
       "xp-boosts": "Усилители Опыта",
       "auto-pin-urns": "Авто Закреп Урн",
       "auto-llamas": "Автолама",
       "unlock": "Скип щитов",
-      "custom-status": "Свой статус",
       "stw-shop": "Магазин STW"
     },
     "auto-kick-status": {
@@ -27,6 +26,7 @@
     "title": "Управление Аккаунтом",
     "options": {
       "vbucks-information": "Информацию о В-баксах",
+      "custom-status": "Свой статус",
       "redeem-codes": "Активация Кодов",
       "devices-auth": "Аутентификация Устройств",
       "epic-settings": "Настройки Epic Games"

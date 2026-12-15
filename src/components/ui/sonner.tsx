@@ -9,7 +9,7 @@ const SonnerToaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={theme as ToasterProps['theme']}
-      className="flex h-auto justify-center text-sm z-50"
+      className="flex h-auto justify-center text-sm z-50 md:!left-[calc(50%+var(--sidebar-width-md)/2)] lg:!left-[calc(50%+var(--sidebar-width-lg)/2)]"
       toastOptions={{
         classNames: {
           toast:

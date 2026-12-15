@@ -63,14 +63,14 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent
-              className="flex flex-col p-0"
+              className="flex flex-col max-w-[80vw] p-0 w-[var(--sidebar-width-md)]"
               side="left"
               hideCloseButton
             >
               <div>
-                <div className="app-draggable-region flex h-[var(--header-height)] items-center justify-center text-center-">
-                  <SheetClose className="not-draggable-region">
-                    <X />
+                <div className="app-draggable-region border-b flex h-[var(--header-height)] items-center justify-end px-3">
+                  <SheetClose className="not-draggable-region text-muted-foreground hover:text-foreground">
+                    <X className="size-5" />
                     <span className="sr-only">close navigation menu</span>
                   </SheetClose>
                 </div>

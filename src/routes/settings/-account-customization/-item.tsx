@@ -115,6 +115,7 @@ export function AccountItem({
         options={tags}
         value={currentTags}
         onChange={onChangeInputTagsValue}
+        closeMenuOnSelect
       />
 
       {checkResult && (

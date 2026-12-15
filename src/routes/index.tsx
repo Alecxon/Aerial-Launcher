@@ -80,7 +80,7 @@ const MainContent = memo(() => {
   const { t } = useTranslation(['alerts'])
 
   const wideMissionsGridClass =
-    '[&_.missions-grid]:lg:grid-cols-2 [&_.missions-grid]:min-[1440px]:grid-cols-3 [&_.missions-grid]:gap-x-4 [&_.missions-grid]:gap-y-1 [&_.missions-grid]:items-start'
+    '[&_.missions-grid]:min-[1100px]:grid-cols-2 [&_.missions-grid]:min-[1600px]:grid-cols-3 [&_.missions-grid]:gap-x-4 [&_.missions-grid]:gap-y-1 [&_.missions-grid]:items-start'
 
   return (
     <>
@@ -139,9 +139,10 @@ function NavigationTab() {
 
   return (
     <div
-      className="flex items-center"
+      className="grid grid-cols-[1fr_auto_1fr] gap-2 items-center"
       id="alert-navigation-container"
     >
+      <div />
       <TabsList>
         <TabsTrigger value={IndexTabs.Home}>{t('tabs.home')}</TabsTrigger>
         <TabsTrigger value={IndexTabs.AlertsOverview}>

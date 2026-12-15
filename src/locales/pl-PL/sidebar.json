@@ -8,14 +8,13 @@
       "auto-kick": "Automatyzacja",
       "taxi-service": "Serwis Taksówkowy",
       "party": "Ekipa",
-      "save-quests": "Zapisz Postęp Zadań",
-      "daily-quests": "V-Bucks Grind",
+      "daily-quests": "Daily Quests",
+      "vbucks-tracker": "V-Bucks Tracker",
       "homebase-name": "Nazwa Bazy Głównej",
       "xp-boosts": "Wzmocnienia PD",
       "auto-pin-urns": "Aut-przypinanie Urn",
       "auto-llamas": "Auto-llamy",
       "unlock": "Odblokuj nagrody Burzowej Tarczy",
-      "custom-status": "Własny Status",
       "stw-shop": "Sklep STW"
     },
     "auto-kick-status": {
@@ -27,6 +26,7 @@
     "title": "Zarządzanie kontem",
     "options": {
       "vbucks-information": "Informacje o V-Dolcach",
+      "custom-status": "Własny Status",
       "redeem-codes": "Zrealizuj kody",
       "devices-auth": "Urządzenia autoryzowane",
       "epic-settings": "Ustawienia Epic Games"

@@ -130,12 +130,13 @@ export function SidebarMenu({
           <Link
             to="/"
             className={cn(
-              'pl-3 py-2 text-muted-foreground',
+              'pl-3 py-2 text-muted-foreground w-fit',
               currentClassNameHover,
             )}
             activeProps={{
               className: cn(activeClassName),
             }}
+            onClick={goToPage}
           >
             {t('general:go-to-current-alerts')}
           </Link>
@@ -150,7 +151,7 @@ export function SidebarMenu({
             <div
               className={cn(
                 'pl-3 py-2 text-muted-foreground',
-                '[&_.item>a]:flex',
+                '[&_.item>a]:inline-flex',
               )}
             >
               <ul className="list-disc ml-5">
@@ -177,15 +178,41 @@ export function SidebarMenu({
                             )}
                           >
                             {status === AutomationStatusType.ISSUE
-                              ? t(
-                                  'stw-operations.auto-kick-status.issue',
-                                )
-                              : t(
-                                  'stw-operations.auto-kick-status.active',
-                                )}
+                              ? t('stw-operations.auto-kick-status.issue')
+                              : t('stw-operations.auto-kick-status.active')}
                           </span>
                         )}
                       </span>
+                    </Link>
+                  </li>
+                )}
+                {getMenuOptionVisibility('dailyQuests') && (
+                  <li className="item">
+                    <Link
+                      to="/stw-operations/daily-quests"
+                      className={currentClassNameHover}
+                      activeProps={{
+                        className: cn(activeClassName),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                    >
+                      {t('stw-operations.options.daily-quests')}
+                    </Link>
+                  </li>
+                )}
+                {getMenuOptionVisibility('homebaseName') && (
+                  <li className="item">
+                    <Link
+                      to="/stw-operations/homebase-name"
+                      className={currentClassNameHover}
+                      activeProps={{
+                        className: cn(activeClassName),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                    >
+                      {t('stw-operations.options.homebase-name')}
                     </Link>
                   </li>
                 )}
@@ -201,6 +228,21 @@ export function SidebarMenu({
                       onAuxClick={whatIsThis()}
                     >
                       {t('stw-operations.options.party')}
+                    </Link>
+                  </li>
+                )}
+                {getMenuOptionVisibility('stwShop') && (
+                  <li className="item">
+                    <Link
+                      to="/stw-operations/stw-shop"
+                      className={cn(currentClassNameHover)}
+                      activeProps={{
+                        className: cn(activeClassName),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                    >
+                      {t('stw-operations.options.stw-shop')}
                     </Link>
                   </li>
                 )}
@@ -227,147 +269,11 @@ export function SidebarMenu({
                             )}
                           >
                             {tsStatus === AutomationStatusType.ISSUE
-                              ? t(
-                                  'stw-operations.auto-kick-status.issue',
-                                )
-                              : t(
-                                  'stw-operations.auto-kick-status.active',
-                                )}
+                              ? t('stw-operations.auto-kick-status.issue')
+                              : t('stw-operations.auto-kick-status.active')}
                           </span>
                         )}
                       </span>
-                    </Link>
-                  </li>
-                )}
-                {getMenuOptionVisibility('customStatus') && (
-        <li className="item">
-                  <Link
-                    to="/stw-operations/custom-status"
-                    className={cn(currentClassNameHover)}
-                    activeProps={{
-                      className: cn(activeClassName),
-                    }}
-                    onClick={goToPage}
-                    onAuxClick={whatIsThis()}
-                  >
-                    <span className="flex flex-wrap gap-x-2 gap-y-0.5 items-center">
-                      {t('stw-operations.options.custom-status')}
-                      {customStatusActive && (
-                        <span
-                          className={cn(
-                            STATUS_BADGE_CLASS,
-                            'border-green-600 text-green-600',
-                          )}
-                        >
-                          {t('stw-operations.auto-kick-status.active')}
-                        </span>
-                      )}
-                    </span>
-                  </Link>
-                </li>
-                )}
-                {getMenuOptionVisibility('dailyQuests') && (
-                  <li className="item">
-                    <Link
-                      to="/stw-operations/daily-quests"
-                      className={currentClassNameHover}
-                      activeProps={{
-                        className: cn(activeClassName),
-                      }}
-                      onClick={goToPage}
-                      onAuxClick={whatIsThis()}
-                    >
-                      {t('stw-operations.options.daily-quests')}
-                    </Link>
-                  </li>
-                )}
-        {getMenuOptionVisibility('stwShop') && (
-        <li className="item">
-          <Link
-            to="/stw-operations/stw-shop"
-            className={cn(currentClassNameHover)}
-            activeProps={{
-            className: cn(activeClassName),
-            }}
-            onClick={goToPage}
-          onAuxClick={whatIsThis()}
-            >
-          {t('stw-operations.options.stw-shop')}
-          </Link>
-        </li>
-        )}
-                {getMenuOptionVisibility('saveQuests') && (
-                  <li className="item">
-                    <Link
-                      to="/stw-operations/save-quests"
-                      className={currentClassNameHover}
-                      activeProps={{
-                        className: cn(activeClassName),
-                      }}
-                      onClick={goToPage}
-                      onAuxClick={whatIsThis()}
-                    >
-                      {t('stw-operations.options.save-quests')}
-                    </Link>
-                  </li>
-                )}
-                {getMenuOptionVisibility('homebaseName') && (
-                  <li className="item">
-                    <Link
-                      to="/stw-operations/homebase-name"
-                      className={currentClassNameHover}
-                      activeProps={{
-                        className: cn(activeClassName),
-                      }}
-                      onClick={goToPage}
-                      onAuxClick={whatIsThis()}
-                    >
-                      {t('stw-operations.options.homebase-name')}
-                    </Link>
-                  </li>
-                )}
-                {getMenuOptionVisibility('xpBoosts') && (
-                  <li className="item">
-                    <Link
-                      to="/stw-operations/xpboosts"
-                      className={currentClassNameHover}
-                      activeProps={{
-                        className: cn(activeClassName),
-                      }}
-                      onClick={goToPage}
-                      onAuxClick={whatIsThis()}
-                    >
-                      {t('stw-operations.options.xp-boosts')}
-                    </Link>
-                  </li>
-                )}
-                {getMenuOptionVisibility('autoPinUrns') && (
-                  <li className="item">
-                    <Link
-                      to="/stw-operations/urns"
-                      className={currentClassNameHover}
-                      activeProps={{
-                        className: cn(activeClassName),
-                      }}
-                      onClick={goToPage}
-                      onAuxClick={whatIsThis()}
-                    >
-                      {t('stw-operations.options.auto-pin-urns')}
-                    </Link>
-                  </li>
-                )}
-                {getMenuOptionVisibility('autoLlamas') && (
-                  <li className="item">
-                    <Link
-                      to="/stw-operations/auto-llamas"
-                      className={currentClassNameHover}
-                      activeProps={{
-                        className: cn(activeClassName),
-                      }}
-                      onClick={goToPage}
-                      onAuxClick={whatIsThis()}
-                    >
-                      {t('stw-operations.options.auto-llamas')}
                     </Link>
                   </li>
                 )}
@@ -383,6 +289,36 @@ export function SidebarMenu({
                       onAuxClick={whatIsThis()}
                     >
                       {t('stw-operations.options.unlock')}
+                    </Link>
+                  </li>
+                )}
+                {getMenuOptionVisibility('vbucksTracker') && (
+                  <li className="item">
+                    <Link
+                      to="/stw-operations/vbucks-tracker"
+                      className={currentClassNameHover}
+                      activeProps={{
+                        className: cn(activeClassName),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                    >
+                      {t('stw-operations.options.vbucks-tracker')}
+                    </Link>
+                  </li>
+                )}
+                {getMenuOptionVisibility('xpBoosts') && (
+                  <li className="item">
+                    <Link
+                      to="/stw-operations/xpboosts"
+                      className={currentClassNameHover}
+                      activeProps={{
+                        className: cn(activeClassName),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                    >
+                      {t('stw-operations.options.xp-boosts')}
                     </Link>
                   </li>
                 )}
@@ -402,61 +338,34 @@ export function SidebarMenu({
             <div
               className={cn(
                 'pl-3 py-2 text-muted-foreground',
-                '[&_.item>a]:flex',
+                '[&_.item>a]:inline-flex',
               )}
             >
               <ul className="list-disc ml-5">
-                {getMenuOptionVisibility('vbucksInformation') && (
+                {getMenuOptionVisibility('customStatus') && (
                   <li className="item">
                     <Link
-                      to="/account-management/vbucks-information"
-                      className={currentClassNameHover}
+                      to="/account-management/custom-status"
+                      className={cn(currentClassNameHover)}
                       activeProps={{
                         className: cn(activeClassName),
                       }}
                       onClick={goToPage}
                       onAuxClick={whatIsThis()}
                     >
-                      {t(
-                        'account-management.options.vbucks-information',
-                      )}
-                    </Link>
-                  </li>
-                )}
-                {getMenuOptionVisibility('friendsManagement') && (
-                  <li className="item">
-                    <Link
-                      to="/account-management/friends-management"
-                      className={cn({
-                        [currentClassNameHover]: areThereAccounts,
-                        'cursor-not-allowed opacity-60':
-                          !areThereAccounts,
-                      })}
-                      activeProps={{
-                        className: cn({
-                          [activeClassName]: areThereAccounts,
-                        }),
-                      }}
-                      onClick={goToPage}
-                      onAuxClick={whatIsThis()}
-                      disabled={!areThereAccounts}
-                    >
-                      {t('account-management.options.friends-management')}
-                    </Link>
-                  </li>
-                )}
-                {getMenuOptionVisibility('redeemCodes') && (
-                  <li className="item">
-                    <Link
-                      to="/account-management/redeem-codes"
-                      className={currentClassNameHover}
-                      activeProps={{
-                        className: cn(activeClassName),
-                      }}
-                      onClick={goToPage}
-                      onAuxClick={whatIsThis()}
-                    >
-                      {t('account-management.options.redeem-codes')}
+                      <span className="flex flex-wrap gap-x-2 gap-y-0.5 items-center">
+                        {t('account-management.options.custom-status')}
+                        {customStatusActive && (
+                          <span
+                            className={cn(
+                              STATUS_BADGE_CLASS,
+                              'border-green-600 text-green-600',
+                            )}
+                          >
+                            {t('stw-operations.auto-kick-status.active')}
+                          </span>
+                        )}
+                      </span>
                     </Link>
                   </li>
                 )}
@@ -526,47 +435,61 @@ export function SidebarMenu({
                     </Link>
                   </li>
                 )}
+                {getMenuOptionVisibility('friendsManagement') && (
+                  <li className="item">
+                    <Link
+                      to="/account-management/friends-management"
+                      className={cn({
+                        [currentClassNameHover]: areThereAccounts,
+                        'cursor-not-allowed opacity-60':
+                          !areThereAccounts,
+                      })}
+                      activeProps={{
+                        className: cn({
+                          [activeClassName]: areThereAccounts,
+                        }),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                      disabled={!areThereAccounts}
+                    >
+                      {t('account-management.options.friends-management')}
+                    </Link>
+                  </li>
+                )}
+                {getMenuOptionVisibility('redeemCodes') && (
+                  <li className="item">
+                    <Link
+                      to="/account-management/redeem-codes"
+                      className={currentClassNameHover}
+                      activeProps={{
+                        className: cn(activeClassName),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                    >
+                      {t('account-management.options.redeem-codes')}
+                    </Link>
+                  </li>
+                )}
+                {getMenuOptionVisibility('vbucksInformation') && (
+                  <li className="item">
+                    <Link
+                      to="/account-management/vbucks-information"
+                      className={currentClassNameHover}
+                      activeProps={{
+                        className: cn(activeClassName),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                    >
+                      {t('account-management.options.vbucks-information')}
+                    </Link>
+                  </li>
+                )}
               </ul>
             </div>
           </>
-        )}
-      </>
-    ),
-    explorerProfiles: (
-      <>
-        {getMenuOptionVisibility('explorerProfiles') && (
-          <Link
-            to="/explorer-profiles"
-            className={cn(
-              'pl-3 py-2 text-muted-foreground',
-              currentClassNameHover,
-            )}
-            activeProps={{
-              className: cn(activeClassName),
-            }}
-            onClick={goToPage}
-          >
-            {t('explorer-profiles.title')}
-          </Link>
-        )}
-      </>
-    ),
-    gamesLauncher: (
-      <>
-        {getMenuOptionVisibility('gamesLauncher') && (
-          <Link
-            to="/games-launcher"
-            className={cn(
-              'pl-3 py-2 text-muted-foreground',
-              currentClassNameHover,
-            )}
-            activeProps={{
-              className: cn(activeClassName),
-            }}
-            onClick={goToPage}
-          >
-            {t('games-launcher.title')}
-          </Link>
         )}
       </>
     ),
@@ -578,10 +501,76 @@ export function SidebarMenu({
             <div
               className={cn(
                 'pl-3 py-2 text-muted-foreground',
-                '[&_.item>a]:flex',
+                '[&_.item>a]:inline-flex',
               )}
             >
               <ul className="list-disc ml-5">
+                {getMenuOptionVisibility('accountInspector') && (
+                  <li className="item">
+                    <Link
+                      to="/advanced-mode/account-inspector"
+                      className={cn({
+                        [currentClassNameHover]: areThereAccounts,
+                        'cursor-not-allowed opacity-60':
+                          !areThereAccounts,
+                      })}
+                      activeProps={{
+                        className: cn({
+                          [activeClassName]: areThereAccounts,
+                        }),
+                      }}
+                      onClick={goToPage}
+                      disabled={!areThereAccounts}
+                    >
+                      {t('advanced-mode.options.account-inspector')}
+                    </Link>
+                  </li>
+                )}
+                {getMenuOptionVisibility('explorerProfiles') && (
+                  <li className="item">
+                    <Link
+                      to="/explorer-profiles"
+                      className={currentClassNameHover}
+                      activeProps={{
+                        className: cn(activeClassName),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                    >
+                      {t('explorer-profiles.title')}
+                    </Link>
+                  </li>
+                )}
+                {getMenuOptionVisibility('gamesLauncher') && (
+                  <li className="item">
+                    <Link
+                      to="/games-launcher"
+                      className={currentClassNameHover}
+                      activeProps={{
+                        className: cn(activeClassName),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                    >
+                      {t('games-launcher.title')}
+                    </Link>
+                  </li>
+                )}
+                {getMenuOptionVisibility('keyboardBindings') && (
+                  <li className="item">
+                    <Link
+                      to="/advanced-mode/keyboard-bindings"
+                      className={currentClassNameHover}
+                      activeProps={{
+                        className: cn(activeClassName),
+                      }}
+                      onClick={goToPage}
+                      onAuxClick={whatIsThis()}
+                    >
+                      {t('advanced-mode.options.keyboard-bindings')}
+                    </Link>
+                  </li>
+                )}
                 {getMenuOptionVisibility('matchmakingTrack') && (
                   <li className="item">
                     <Link
@@ -604,26 +593,6 @@ export function SidebarMenu({
                     </Link>
                   </li>
                 )}
-                {getMenuOptionVisibility('accountInspector') && (
-                <li className="item">
-                  <Link
-                    to="/advanced-mode/account-inspector"
-                    className={cn({
-                      [currentClassNameHover]: areThereAccounts,
-                      'cursor-not-allowed opacity-60': !areThereAccounts,
-                    })}
-                    activeProps={{
-                      className: cn({
-                        [activeClassName]: areThereAccounts,
-                      }),
-                    }}
-                    onClick={goToPage}
-                    disabled={!areThereAccounts}
-                  >
-                    {t('advanced-mode.options.account-inspector')}
-                  </Link>
-                </li>
-                )}
                 {getMenuOptionVisibility('worldInfo') && (
                   <li className="item">
                     <Link
@@ -636,21 +605,6 @@ export function SidebarMenu({
                       onAuxClick={whatIsThis()}
                     >
                       {t('advanced-mode.options.world-info')}
-                    </Link>
-                  </li>
-                )}
-                {getMenuOptionVisibility('keyboardBindings') && (
-                  <li className="item">
-                    <Link
-                      to="/advanced-mode/keyboard-bindings"
-                      className={currentClassNameHover}
-                      activeProps={{
-                        className: cn(activeClassName),
-                      }}
-                      onClick={goToPage}
-                      onAuxClick={whatIsThis()}
-                    >
-                      {t('advanced-mode.options.keyboard-bindings')}
                     </Link>
                   </li>
                 )}
@@ -667,7 +621,7 @@ export function SidebarMenu({
       <div className="flex-1 pb-6">
         <nav
           className={cn(
-            'grid items-start p-2 text-sm font-medium select-none lg:p-4 lg:pb-2',
+            'grid items-start p-2 text-sm font-medium select-none',
             {
               // Compact: tighter rows so more of the menu fits
               'text-[13px] leading-[18px] [&>a]:py-1! [&>div:not([data-orientation])]:py-1!':
@@ -697,7 +651,7 @@ export function SidebarMenu({
               <div
                 className={cn(
                   'pl-3 py-2 text-muted-foreground',
-                  '[&_.item>a]:flex',
+                  '[&_.item>a]:inline-flex',
                 )}
               >
                 <ul className="list-disc ml-5">
@@ -713,39 +667,9 @@ export function SidebarMenu({
                         onClick={goToPage}
                         onAuxClick={whatIsThis()}
                       >
-                        {t('accounts.options.auth')}
-                      </Link>
-                    </li>
-                  )}
-                  {getMenuOptionVisibility('exchangeCode') && (
-                    <li className="item">
-                      <Link
-                        to="/accounts/add/$type"
-                        params={{ type: 'exchange-code' }}
-                        className={currentClassNameHover}
-                        activeProps={{
-                          className: cn(activeClassName),
-                        }}
-                        onClick={goToPage}
-                        onAuxClick={whatIsThis()}
-                      >
-                        {t('accounts.options.exchange')}
-                      </Link>
-                    </li>
-                  )}
-                  {getMenuOptionVisibility('deviceAuth') && (
-                    <li className="item">
-                      <Link
-                        to="/accounts/add/$type"
-                        params={{ type: 'device-auth' }}
-                        className={currentClassNameHover}
-                        activeProps={{
-                          className: cn(activeClassName),
-                        }}
-                        onClick={goToPage}
-                        onAuxClick={whatIsThis()}
-                      >
-                        {t('accounts.options.device')}
+                        {t('accounts.options.add', {
+                          defaultValue: 'Add Account',
+                        })}
                       </Link>
                     </li>
                   )}
@@ -908,7 +832,7 @@ export function SidebarMenu({
             </Button>
           </div>
         </nav>
-        <div className="px-5 text-center text-xs text-muted-foreground/60 lg:pl-7">
+        <div className="px-5 text-center text-xs text-muted-foreground/60">
           <p>
             {t('version.release', {
               version: packageJson.version,

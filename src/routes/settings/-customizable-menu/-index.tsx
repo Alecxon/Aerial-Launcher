@@ -36,7 +36,6 @@ export function CustomizableMenu() {
         <CurrentAlertsSection />
         <STWOperationsSection />
         <AccountManagementSection />
-        <GamesLauncherSection />
         <AdvancedModeSection />
         <MyAccountsSection />
       </CardContent>
@@ -64,45 +63,6 @@ function CurrentAlertsSection() {
           id="current-alerts"
           checked={getMenuOptionVisibility('currentAlerts')}
           onCheckedChange={updateMenuOption('currentAlerts')}
-        />
-      </div>
-    </div>
-  )
-}
-
-function GamesLauncherSection() {
-  const { t } = useTranslation(['sidebar'])
-
-  const { getMenuOptionVisibility } =
-    useCustomizableMenuSettingsVisibility()
-  const { updateMenuOption } = useCustomizableMenuSettingsActions()
-
-  return (
-    <div className="category">
-      <div className="item main">
-        <Label
-          className="title text-lg"
-          htmlFor="games-launcher"
-        >
-          {t('games-launcher.title')}
-        </Label>
-        <Switch
-          id="games-launcher"
-          checked={getMenuOptionVisibility('gamesLauncher')}
-          onCheckedChange={updateMenuOption('gamesLauncher')}
-        />
-      </div>
-      <div className="item main">
-        <Label
-          className="title text-lg"
-          htmlFor="explorer-profiles"
-        >
-          {t('explorer-profiles.title')}
-        </Label>
-        <Switch
-          id="explorer-profiles"
-          checked={getMenuOptionVisibility('explorerProfiles')}
-          onCheckedChange={updateMenuOption('explorerProfiles')}
         />
       </div>
     </div>
@@ -174,19 +134,6 @@ function STWOperationsSection() {
         <div className="item">
           <Label
             className="title"
-            htmlFor="custom-status"
-          >
-            {t('stw-operations.options.custom-status')}
-          </Label>
-          <Switch
-            id="custom-status"
-            checked={getMenuOptionVisibility('customStatus')}
-            onCheckedChange={updateMenuOption('customStatus')}
-          />
-        </div>
-        <div className="item">
-          <Label
-            className="title"
             htmlFor="daily-quests"
           >
             {t('stw-operations.options.daily-quests')}
@@ -200,6 +147,19 @@ function STWOperationsSection() {
         <div className="item">
           <Label
             className="title"
+            htmlFor="vbucks-tracker"
+          >
+            {t('stw-operations.options.vbucks-tracker')}
+          </Label>
+          <Switch
+            id="vbucks-tracker"
+            checked={getMenuOptionVisibility('vbucksTracker')}
+            onCheckedChange={updateMenuOption('vbucksTracker')}
+          />
+        </div>
+        <div className="item">
+          <Label
+            className="title"
             htmlFor="stw-shop"
           >
             {t('stw-operations.options.stw-shop')}
@@ -208,19 +168,6 @@ function STWOperationsSection() {
             id="stw-shop"
             checked={getMenuOptionVisibility('stwShop')}
             onCheckedChange={updateMenuOption('stwShop')}
-          />
-        </div>
-        <div className="item">
-          <Label
-            className="title"
-            htmlFor="save-quests"
-          >
-            {t('stw-operations.options.save-quests')}
-          </Label>
-          <Switch
-            id="save-quests"
-            checked={getMenuOptionVisibility('saveQuests')}
-            onCheckedChange={updateMenuOption('saveQuests')}
           />
         </div>
         <div className="item">
@@ -247,32 +194,6 @@ function STWOperationsSection() {
             id="xp-boosts"
             checked={getMenuOptionVisibility('xpBoosts')}
             onCheckedChange={updateMenuOption('xpBoosts')}
-          />
-        </div>
-        <div className="item">
-          <Label
-            className="title"
-            htmlFor="auto-pin-urns"
-          >
-            {t('stw-operations.options.auto-pin-urns')}
-          </Label>
-          <Switch
-            id="auto-pin-urns"
-            checked={getMenuOptionVisibility('autoPinUrns')}
-            onCheckedChange={updateMenuOption('autoPinUrns')}
-          />
-        </div>
-        <div className="item">
-          <Label
-            className="title"
-            htmlFor="auto-llamas"
-          >
-            {t('stw-operations.options.auto-llamas')}
-          </Label>
-          <Switch
-            id="auto-llamas"
-            checked={getMenuOptionVisibility('autoLlamas')}
-            onCheckedChange={updateMenuOption('autoLlamas')}
           />
         </div>
         <div className="item">
@@ -340,6 +261,19 @@ function AccountManagementSection() {
             id="friends-management"
             checked={getMenuOptionVisibility('friendsManagement')}
             onCheckedChange={updateMenuOption('friendsManagement')}
+          />
+        </div>
+        <div className="item">
+          <Label
+            className="title"
+            htmlFor="custom-status"
+          >
+            {t('account-management.options.custom-status')}
+          </Label>
+          <Switch
+            id="custom-status"
+            checked={getMenuOptionVisibility('customStatus')}
+            onCheckedChange={updateMenuOption('customStatus')}
           />
         </div>
         <div className="item">
@@ -422,6 +356,32 @@ function AdvancedModeSection() {
         />
       </div>
       <div className="list">
+        <div className="item">
+          <Label
+            className="title"
+            htmlFor="games-launcher"
+          >
+            {t('games-launcher.title')}
+          </Label>
+          <Switch
+            id="games-launcher"
+            checked={getMenuOptionVisibility('gamesLauncher')}
+            onCheckedChange={updateMenuOption('gamesLauncher')}
+          />
+        </div>
+        <div className="item">
+          <Label
+            className="title"
+            htmlFor="explorer-profiles"
+          >
+            {t('explorer-profiles.title')}
+          </Label>
+          <Switch
+            id="explorer-profiles"
+            checked={getMenuOptionVisibility('explorerProfiles')}
+            onCheckedChange={updateMenuOption('explorerProfiles')}
+          />
+        </div>
         <div className="item">
           <Label
             className="title"
@@ -522,38 +482,12 @@ function MyAccountsSection() {
             className="title"
             htmlFor="authorization-code"
           >
-            {t('accounts.options.auth')}
+            {t('accounts.options.add', { defaultValue: 'Add Account' })}
           </Label>
           <Switch
             id="authorization-code"
             checked={getMenuOptionVisibility('authorizationCode')}
             onCheckedChange={updateMenuOption('authorizationCode')}
-          />
-        </div>
-        <div className="item">
-          <Label
-            className="title"
-            htmlFor="exchange-code"
-          >
-            {t('accounts.options.exchange')}
-          </Label>
-          <Switch
-            id="exchange-code"
-            checked={getMenuOptionVisibility('exchangeCode')}
-            onCheckedChange={updateMenuOption('exchangeCode')}
-          />
-        </div>
-        <div className="item">
-          <Label
-            className="title"
-            htmlFor="device-auth"
-          >
-            {t('accounts.options.device')}
-          </Label>
-          <Switch
-            id="device-auth"
-            checked={getMenuOptionVisibility('deviceAuth')}
-            onCheckedChange={updateMenuOption('deviceAuth')}
           />
         </div>
         <div className="item">
