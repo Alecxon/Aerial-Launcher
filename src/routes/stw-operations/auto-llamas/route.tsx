@@ -94,7 +94,7 @@ export function Content() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col items-center justify-center w-full">
+        <div className="flex flex-col items-center w-full">
           <Card className="max-w-lg w-full">
             <CardHeader
               className="border-b"

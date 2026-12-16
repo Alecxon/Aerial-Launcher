@@ -1,6 +1,6 @@
 {
-  "note": "Note: Only works during dungeon seasons.",
-  "description": "This feature will automatically pin \"Urn Your Keep\" quest every time it claims it (with the launcher). So you guys can always have track of the urns you are missing and don't bother pinning it before every run.",
+  "note": "Only works during dungeon seasons.",
+  "description": "Pins \"Urn Your Keep\" and Mini-Boss quests automatically when rewards are claimed through the launcher, so you don't have to re-pin them every run.",
   "options": {
     "urns": "Urns",
     "mini-bosses": "Mini-Bosses"

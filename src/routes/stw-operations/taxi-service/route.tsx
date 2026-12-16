@@ -12,6 +12,7 @@ import { UpdateIcon } from '@radix-ui/react-icons'
 import { createRoute } from '@tanstack/react-router'
 import {
   ArrowDownLeftIcon,
+  Bell,
   CrownIcon,
   SendIcon,
   Trash2,
@@ -144,7 +145,12 @@ export function Content() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col items-center justify-center mb-14 w-full">
+        <div
+          className={cn(
+            'flex flex-col items-center w-full',
+            accounts.length === 0 ? 'justify-center' : 'mb-14',
+          )}
+        >
           <Card
             className="max-w-lg w-full"
             id="selector-card"
@@ -153,24 +159,30 @@ export function Content() {
               <CardDescription className="bg-[rgb(223_161_42_/_10%)] border-[rgb(223_161_42_/_10%)] border border-l-8 font-bold mb-3 pl-3 py-1 rounded">
                 {t('taxi-service.main.note')}
               </CardDescription>
-              <CardDescription className="flex gap-2">
-                <StatusItem
-                  status={AutomationStatusType.LISTENING}
-                  title={t('auto-kick.statuses.listening')}
-                />
-                {/* <StatusItem
-                  status={AutomationStatusType.ISSUE}
-                  title="Issue"
-                /> */}
-                <StatusItem
-                  status={AutomationStatusType.ERROR}
-                  title={t('auto-kick.statuses.credential-error')}
-                />
-                <StatusItem
-                  status={AutomationStatusType.DISCONNECTED}
-                  title={t('auto-kick.statuses.disconnected')}
-                />
+              <CardDescription>
+                {t('taxi-service.main.description')}
               </CardDescription>
+              <div className="flex flex-wrap gap-3 items-center justify-between pt-1">
+                <CardDescription className="flex flex-wrap gap-3">
+                  <StatusItem
+                    status={AutomationStatusType.LISTENING}
+                    title={t('auto-kick.statuses.listening')}
+                  />
+                  {/* <StatusItem
+                    status={AutomationStatusType.ISSUE}
+                    title="Issue"
+                  /> */}
+                  <StatusItem
+                    status={AutomationStatusType.ERROR}
+                    title={t('auto-kick.statuses.credential-error')}
+                  />
+                  <StatusItem
+                    status={AutomationStatusType.DISCONNECTED}
+                    title={t('auto-kick.statuses.disconnected')}
+                  />
+                </CardDescription>
+                <NotificationsSidebar />
+              </div>
             </CardHeader>
             <CardContent className="grid gap-4 pt-6">
               <div className="grid gap-4">
@@ -207,9 +219,8 @@ export function Content() {
                     hideInputSearchWhenOnlyOneOptionIsAvailable
                     hideSelectorOnSelectItem
                   />
-                  <div className="border-t flex gap-2 pt-2">
+                  <div className="gap-2 grid grid-cols-2">
                     <Button
-                      size="sm"
                       variant="secondary"
                       onClick={() => {
                         if (accounts.length <= 0) {
@@ -227,8 +238,7 @@ export function Content() {
                       )}
                     </Button>
                     <Button
-                      size="sm"
-                      variant="secondary"
+                      variant="outline"
                       onClick={() => {
                         if (accounts.length <= 0) {
                           return
@@ -248,8 +258,9 @@ export function Content() {
                   <InputAddAccounts
                     accountIds={accounts.map(({ accountId }) => accountId)}
                     disabled={accounts.length <= 0}
+                    label="Send friend requests from all taxis"
+                    inline
                   />
-                  <NotificationsSidebar />
                 </div>
               </div>
             </CardContent>
@@ -465,9 +476,13 @@ function InputActiveStatus({
 function InputAddAccounts({
   accountIds,
   disabled = false,
+  inline = false,
+  label,
 }: {
   accountIds: Array<string>
   disabled?: boolean
+  inline?: boolean
+  label?: string
 }) {
   const { t } = useTranslation(['stw-operations'])
 
@@ -505,26 +520,31 @@ function InputAddAccounts({
   }
 
   return (
-    <div className="border-t pt-2">
+    <div className="border-t pt-3">
       <form
         className="space-y-2"
         onSubmit={handleSubmit}
       >
-        <Input
-          placeholder={t('taxi-service.main.search.input.placeholder')}
-          className="h-8"
-          disabled={disabled}
-          ref={$input}
-        />
-        <Button
-          className="h-8 w-full"
-          size="sm"
-          variant="secondary"
-          type="submit"
-          disabled={disabled}
-        >
-          {t('taxi-service.main.search.send')}
-        </Button>
+        {label && (
+          <p className="font-medium text-xs text-muted-foreground">{label}</p>
+        )}
+        <div className={inline ? 'flex gap-2 items-center' : 'space-y-2'}>
+          <Input
+            placeholder={t('taxi-service.main.search.input.placeholder')}
+            className="h-8"
+            disabled={disabled}
+            ref={$input}
+          />
+          <Button
+            className={inline ? 'h-8 px-3 shrink-0' : 'h-8 w-full'}
+            size="sm"
+            variant="secondary"
+            type="submit"
+            disabled={disabled}
+          >
+            {inline ? 'Send' : t('taxi-service.main.search.send')}
+          </Button>
+        </div>
       </form>
     </div>
   )
@@ -536,18 +556,19 @@ function NotificationsSidebar() {
   const { data, clearData } = useTaxiServiceNotifications()
 
   return (
-    <div className="">
-      <Sheet>
-        <SheetTrigger asChild>
-          <Button
-            className="w-full"
-            size="sm"
-            variant="outline"
-          >
-            {t('stw-operations:taxi-service.main.show-notifications')}
-            <span className="sr-only">toggle notifications sidebar</span>
-          </Button>
-        </SheetTrigger>
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button
+          className="gap-1.5 h-7 px-2 text-xs"
+          size="sm"
+          variant="outline"
+          title={t('stw-operations:taxi-service.main.show-notifications')}
+        >
+          <Bell className="size-3.5" />
+          <span>Logs{data.length > 0 ? ` (${data.length})` : ''}</span>
+          <span className="sr-only">toggle notifications sidebar</span>
+        </Button>
+      </SheetTrigger>
         <SheetContent
           className="flex flex-col p-0"
           hideCloseButton
@@ -635,7 +656,6 @@ function NotificationsSidebar() {
           </div>
         </SheetContent>
       </Sheet>
-    </div>
   )
 }
 

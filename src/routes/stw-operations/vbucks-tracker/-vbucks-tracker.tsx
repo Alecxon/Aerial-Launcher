@@ -2,16 +2,18 @@ import type { CSSProperties } from 'react'
 import type { SelectOption } from '../../../components/ui/third-party/extended/input-tags'
 import type { WorldInfoMission } from '../../../types/data/advanced-mode/world-info'
 import type {
-  VBucksGrindAccount,
-  VBucksGrindQuest,
-} from '../../../kernel/core/vbucks-grind'
+  VBucksTrackerAccount,
+  VBucksTrackerQuest,
+} from '../../../kernel/core/vbucks-tracker'
 
 import { CheckIcon, UpdateIcon } from '@radix-ui/react-icons'
 import { domToBlob } from 'modern-screenshot'
 import {
   Copy,
+  Eye,
   EyeOff,
   LayoutGrid,
+  List,
   SquareCheckBigIcon,
   SquareIcon,
 } from 'lucide-react'
@@ -19,6 +21,7 @@ import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { create } from 'zustand'
 
+import appLogo from '../../../../icon-transparent.png'
 import dailyQuestsTotal from '../../../data/dailiy-quests.json'
 import questRewards from '../../../data/quest-rewards.json'
 
@@ -28,8 +31,13 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from '../../../components/ui/card'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '../../../components/ui/tooltip'
 
 
 import {
@@ -57,9 +65,9 @@ type VBucksAlert = {
 /**
  * Results stay while the app is open, also after leaving the page
  */
-const useGrindStore = create<{
-  results: Record<string, VBucksGrindAccount>
-  setResults: (list: Array<VBucksGrindAccount>) => void
+const useTrackerStore = create<{
+  results: Record<string, VBucksTrackerAccount>
+  setResults: (list: Array<VBucksTrackerAccount>) => void
 }>((set) => ({
   results: {},
   setResults: (list) =>
@@ -129,7 +137,7 @@ type GrindSummary = {
 }
 
 function summarize(
-  result: VBucksGrindAccount | undefined,
+  result: VBucksTrackerAccount | undefined,
   alerts: Array<VBucksAlert>,
 ): GrindSummary | null {
   if (!result?.available) {
@@ -223,13 +231,13 @@ function SummaryLine({ summary }: { summary: GrindSummary }) {
   )
 }
 
-export function VBucksGrind() {
+export function VBucksTracker() {
   const { accountsArray: allAccounts } = useGetAccounts()
   const [selectedAccounts, setSelectedAccounts] = useState<Array<string>>(
-    () => readList('vbucks-grind:accounts'),
+    () => readList('vbucks-tracker:accounts'),
   )
   const [selectedTags, setSelectedTags] = useState<Array<string>>(() =>
-    readList('vbucks-grind:tags'),
+    readList('vbucks-tracker:tags'),
   )
   const {
     accounts: accountOptions,
@@ -243,21 +251,21 @@ export function VBucksGrind() {
 
   const updateAccounts = (value: Array<string>) => {
     setSelectedAccounts(value)
-    localStorage.setItem('vbucks-grind:accounts', JSON.stringify(value))
+    localStorage.setItem('vbucks-tracker:accounts', JSON.stringify(value))
   }
   const updateTags = (value: Array<string>) => {
     setSelectedTags(value)
-    localStorage.setItem('vbucks-grind:tags', JSON.stringify(value))
+    localStorage.setItem('vbucks-tracker:tags', JSON.stringify(value))
   }
   const onUpdateAccounts = (value: Array<SelectOption>) =>
     updateAccounts(value.map((item) => item.value))
   const onUpdateTags = (value: Array<SelectOption>) =>
     updateTags(value.map((item) => item.value))
   const { data: worldInfo, isFetching } = useWorldInfo()
-  const { results, setResults } = useGrindStore()
+  const { results, setResults } = useTrackerStore()
   const [checkingAll, setCheckingAll] = useState(false)
   const [compact, setCompact] = useState(
-    () => localStorage.getItem('vbucks-grind:compact') === '1',
+    () => localStorage.getItem('vbucks-tracker:compact') === '1',
   )
 
   const checkedFounders = allAccounts.filter(
@@ -309,23 +317,20 @@ export function VBucksGrind() {
   }
 
   const [hideNames, setHideNames] = useState(
-    () => localStorage.getItem('vbucks-grind:hide-names') === '1',
+    () => localStorage.getItem('vbucks-tracker:hide-names') === '1',
   )
 
   const toggleHideNames = () => {
     setHideNames((prev) => {
-      localStorage.setItem('vbucks-grind:hide-names', prev ? '0' : '1')
+      localStorage.setItem('vbucks-tracker:hide-names', prev ? '0' : '1')
 
       return !prev
     })
   }
 
-  const toggleCompact = () => {
-    setCompact((prev) => {
-      localStorage.setItem('vbucks-grind:compact', prev ? '0' : '1')
-
-      return !prev
-    })
+  const setViewMode = (isCompact: boolean) => {
+    localStorage.setItem('vbucks-tracker:compact', isCompact ? '1' : '0')
+    setCompact(isCompact)
   }
   const [checking, setChecking] = useState<Array<string>>([])
 
@@ -380,7 +385,7 @@ export function VBucksGrind() {
     setChecking((prev) => [...new Set([...prev, ...accountIds])])
 
     try {
-      const list = await window.electronAPI.vbucksGrindCheck(accountIds)
+      const list = await window.electronAPI.vbucksTrackerCheck(accountIds)
 
       setResults(list)
 
@@ -426,20 +431,40 @@ export function VBucksGrind() {
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle className="flex gap-2 items-center text-lg">
+        <CardDescription>
+          Check V-Bucks alerts and daily quest progress for the selected
+          accounts.
+        </CardDescription>
+        <div className="flex gap-1.5 items-center pt-1 text-muted-foreground text-xs">
+          {alerts.length} V-Bucks {alerts.length === 1 ? 'alert' : 'alerts'}{' '}
+          today ·
           <img
             src={vbucksIcon}
             alt=""
-            className="size-6"
+            className="size-4"
           />
-          V-Bucks Grind
-        </CardTitle>
-        <CardDescription>
-          How many V-Bucks every account can still get today: the V-Bucks
-          mission alerts and the daily quests, with a check on the ones
-          already done.
-        </CardDescription>
-        <div className="flex flex-wrap gap-3 items-center pt-2">
+          {alertsTotal.toLocaleString()}
+          {isFetching && alerts.length === 0 && (
+            <UpdateIcon className="animate-spin size-3.5" />
+          )}
+        </div>
+      </CardHeader>
+      <CardContent className="pt-6 space-y-4">
+        <div className="grid gap-3">
+          <AccountSelectors
+            accounts={{
+              options: accountOptions,
+              value: parsedSelectedAccounts,
+            }}
+            tags={{
+              options: tagOptions,
+              value: parsedSelectedTags,
+            }}
+            onUpdateAccounts={onUpdateAccounts}
+            onUpdateTags={onUpdateTags}
+          />
+        </div>
+        <div className="flex flex-wrap gap-2 items-center">
           <Button
             type="button"
             size="sm"
@@ -448,50 +473,75 @@ export function VBucksGrind() {
             disabled={checkingAll || accountsArray.length === 0}
           >
             {checkingAll && <UpdateIcon className="animate-spin size-4" />}
-            Check all accounts ({accountsArray.length})
+            Check Accounts ({accountsArray.length})
           </Button>
           <Button
             type="button"
             size="sm"
-            variant={compact ? 'default' : 'secondary'}
+            variant="secondary"
             className="gap-1.5"
-            onClick={toggleCompact}
-            title="Grid of accounts"
+            onClick={() => setViewMode(!compact)}
+            title={compact ? 'Switch to detailed view' : 'Switch to compact grid'}
           >
-            <LayoutGrid className="size-4" />
-            Compact
+            {compact ? (
+              <>
+                <List className="size-4" />
+                Detailed
+              </>
+            ) : (
+              <>
+                <LayoutGrid className="size-4" />
+                Compact
+              </>
+            )}
           </Button>
-          {compact && accountsArray.length > 0 && (
-            <Button
-              type="button"
-              size="sm"
-              variant="secondary"
-              className="gap-1.5"
-              onClick={handleCopyImage}
-              disabled={copying}
-              title="Copy the grid as an image to share it"
-            >
-              {copying ? (
-                <UpdateIcon className="animate-spin size-4" />
-              ) : (
-                <Copy className="size-4" />
-              )}
-              Copy image
-            </Button>
-          )}
-          {accountsArray.length > 0 && (
-            <Button
-              type="button"
-              size="sm"
-              variant={hideNames ? 'default' : 'secondary'}
-              className="gap-1.5"
-              onClick={toggleHideNames}
-              title="Hide the account names except the first and last letter (for screenshots)"
-            >
-              <EyeOff className="size-4" />
-              Hide names
-            </Button>
-          )}
+          <TooltipProvider delayDuration={150}>
+            {accountsArray.length > 0 && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={hideNames ? 'default' : 'secondary'}
+                    className="px-0 w-9"
+                    onClick={toggleHideNames}
+                    aria-label={hideNames ? 'Show names' : 'Hide names'}
+                  >
+                    {hideNames ? (
+                      <EyeOff className="size-4" />
+                    ) : (
+                      <Eye className="size-4" />
+                    )}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  {hideNames ? 'Show names' : 'Hide names'}
+                </TooltipContent>
+              </Tooltip>
+            )}
+            {compact && accountsArray.length > 0 && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    className="px-0 w-9"
+                    onClick={handleCopyImage}
+                    disabled={copying}
+                    aria-label="Copy image"
+                  >
+                    {copying ? (
+                      <UpdateIcon className="animate-spin size-4" />
+                    ) : (
+                      <Copy className="size-4" />
+                    )}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Copy image</TooltipContent>
+              </Tooltip>
+            )}
+          </TooltipProvider>
           {checkedNonFounders.length > 0 && (
             <Button
               type="button"
@@ -503,54 +553,12 @@ export function VBucksGrind() {
               Founders only ({checkedFounders.length})
             </Button>
           )}
-          <span className="flex gap-1.5 items-center text-muted-foreground text-xs">
-            Today: {alerts.length} V-Bucks alerts ·
-            <img
-              src={vbucksIcon}
-              alt=""
-              className="size-4"
-            />
-            {alertsTotal.toLocaleString()}
-            {isFetching && alerts.length === 0 && (
-              <UpdateIcon className="animate-spin size-3.5" />
-            )}
-          </span>
-          <details
-            className="basis-full text-sm"
-            open={isSelectedEmpty}
-          >
-            <summary className="cursor-pointer select-none text-muted-foreground text-xs w-fit hover:text-foreground">
-              Accounts ({accountsArray.length}/{allAccounts.length})
-            </summary>
-            <div className="grid gap-3 mt-2">
-              <AccountSelectors
-                accounts={{
-                  options: accountOptions,
-                  value: parsedSelectedAccounts,
-                }}
-                tags={{
-                  options: tagOptions,
-                  value: parsedSelectedTags,
-                }}
-                onUpdateAccounts={onUpdateAccounts}
-                onUpdateTags={onUpdateTags}
-              />
-            </div>
-          </details>
-          {overall && (
-            <span className="basis-full flex gap-2 items-center">
-              <span className="font-semibold text-xs">All accounts:</span>
-              <SummaryLine summary={overall} />
-            </span>
-          )}
         </div>
-      </CardHeader>
-      <CardContent className="pt-6 space-y-3">
-        {accountsArray.length === 0 && (
-          <p className="text-muted-foreground text-sm">
-            Choose above the accounts you want to follow, usually your founder
-            accounts: daily quests only give V-Bucks to founders.
-          </p>
+        {overall && (
+          <span className="flex gap-2 items-center">
+            <span className="font-semibold text-xs">All accounts:</span>
+            <SummaryLine summary={overall} />
+          </span>
         )}
         {compact && accountsArray.length > 0 ? (
           <div
@@ -559,19 +567,14 @@ export function VBucksGrind() {
           >
             <div className="flex flex-wrap gap-x-6 gap-y-2 items-end justify-between">
               <div>
-                <span className="flex gap-2 items-center font-semibold text-sm">
-                  <img
-                    src={vbucksIcon}
-                    alt=""
-                    className="size-4"
-                  />
-                  V-Bucks Grind ·{' '}
+                <span className="font-semibold text-sm">
+                  V-Bucks Tracker · {accountsArray.length} accounts (
                   {new Date().toLocaleDateString([], {
                     day: 'numeric',
                     month: 'short',
                     year: 'numeric',
-                  })}{' '}
-                  · {accountsArray.length} accounts
+                  })}
+                  )
                 </span>
                 {overall && (
                   <span className="flex gap-1.5 items-center mt-1 text-muted-foreground text-xs">
@@ -642,7 +645,12 @@ export function VBucksGrind() {
                   )
                 })}
             </div>
-            <p className="text-[10px] text-muted-foreground text-right">
+            <p className="flex gap-1 items-center justify-end text-[10px] text-muted-foreground">
+              <img
+                src={appLogo}
+                alt=""
+                className="size-3.5 opacity-80"
+              />
               Aerial Launcher
             </p>
           </div>
@@ -685,7 +693,7 @@ function AccountRow({
   compact: boolean
   isChecking: boolean
   name: string
-  result?: VBucksGrindAccount
+  result?: VBucksTrackerAccount
   onCheck: () => void
 }) {
   const claimed = new Set(result?.claimedAlertIds ?? [])
@@ -743,29 +751,33 @@ function AccountRow({
                   Done
                 </span>
               ) : (
-                <span className="flex gap-1.5 items-center">
+                <span className="flex gap-1 items-baseline">
                   <img
                     src={vbucksIcon}
                     alt=""
-                    className="size-4"
+                    className="self-center size-4"
                   />
                   <span className="font-bold text-base">
                     {(summary?.vbucksLeft ?? 0).toLocaleString()}
+                  </span>
+                  <span className="text-[11px] text-muted-foreground">
+                    left
                   </span>
                 </span>
               )}
               <span className="text-[10px] text-muted-foreground">
                 {isDone ? (
                   <>
-                    {(summary?.vbucksDone ?? 0).toLocaleString()} V-Bucks today
+                    {(summary?.vbucksDone ?? 0).toLocaleString()} earned today
                   </>
                 ) : (
-                  <>
-                    left ·{' '}
-                    <span className="text-green-500">
-                      {(summary?.vbucksDone ?? 0).toLocaleString()} done
-                    </span>
-                  </>
+                  <span
+                    className={cn(
+                      (summary?.vbucksDone ?? 0) > 0 && 'text-green-500',
+                    )}
+                  >
+                    {(summary?.vbucksDone ?? 0).toLocaleString()} earned today
+                  </span>
                 )}
               </span>
               {!result.founder && (
@@ -972,7 +984,7 @@ function QuestRow({
   quest,
 }: {
   founder: boolean
-  quest: VBucksGrindQuest
+  quest: VBucksTrackerQuest
 }) {
   const { t } = useTranslation(['stw-operations'])
   const done = quest.state === 'claimed'
@@ -992,17 +1004,19 @@ function QuestRow({
       ) : (
         <span className="border inline-block rounded-full shrink-0 size-3.5" />
       )}
-      <span
-        className="flex-1 min-w-0 truncate"
+      <div
+        className="flex flex-1 gap-1.5 items-center min-w-0"
         title={quest.templateId}
       >
-        {t(`daily-quests.quests.${key}`, { defaultValue: quest.name })}
-      </span>
-      {!done && total !== null && (
-        <span className="shrink-0 text-muted-foreground">
-          {Math.min(quest.progress, total)}/{total}
+        <span className="min-w-0 truncate">
+          {t(`daily-quests.quests.${key}`, { defaultValue: quest.name })}
         </span>
-      )}
+        {!done && total !== null && (
+          <span className="shrink-0 tabular-nums text-[11px] text-muted-foreground">
+            [{Math.min(quest.progress, total)}/{total}]
+          </span>
+        )}
+      </div>
       {reward > 0 && (
         <span className="flex gap-1 items-center shrink-0">
           <img

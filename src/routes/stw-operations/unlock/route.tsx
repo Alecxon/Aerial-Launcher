@@ -1,6 +1,6 @@
 import { UpdateIcon } from '@radix-ui/react-icons'
 import { createRoute } from '@tanstack/react-router'
-import { Check, X } from 'lucide-react'
+import { Check, Info, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Route as RootRoute } from '../../__root'
@@ -86,8 +86,9 @@ function Content() {
               id="ssd-card-header"
             >
               <CardDescription>{t('unlock.description')}</CardDescription>
-              <CardDescription className="border-l-4 pl-2">
-                {t('unlock.note')}
+              <CardDescription className="flex gap-1.5 items-start pt-1 text-xs">
+                <Info className="mt-0.5 shrink-0 size-3.5" />
+                <span>{t('unlock.note')}</span>
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 pt-6">
@@ -104,7 +105,7 @@ function Content() {
                 onUpdateTags={unlockUpdateTags}
               />
             </CardContent>
-            <CardFooter className="space-x-6">
+            <CardFooter className="gap-2.5">
               <Button
                 className="w-full"
                 onClick={handleSave}
@@ -114,6 +115,7 @@ function Content() {
               </Button>
               <Button
                 className="w-full"
+                variant="secondary"
                 onClick={clearFormData}
                 disabled={data.length <= 0}
               >

@@ -49,12 +49,15 @@ import {
   SheetHeader,
   SheetTrigger,
 } from '../../../components/ui/sheet'
-import { Switch } from '../../../components/ui/switch'
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+} from '../../../components/ui/tabs'
 import { Toggle } from '../../../components/ui/toggle'
 import { GoToTop } from '../../../components/go-to-top'
 
 import { useInputPaddingButton } from '../../../hooks/ui/inputs'
-import { useCustomizableMenuSettingsVisibility } from '../../../hooks/settings'
 import {
   useAccountDataItem,
   useData,
@@ -121,13 +124,11 @@ function Content() {
     parsedSelectedAccounts,
     parsedSelectedTags,
     seeBoostsButtonIsDisabled,
-    searchValue,
     summary,
     tags,
 
     handleChangeAmount,
     handleSearch,
-    onChangeSearchValue,
     xpBoostsUpdateAccounts,
     xpBoostsUpdateTags,
   } = useData()
@@ -140,17 +141,13 @@ function Content() {
     handleChangeSearchDisplayName,
     handleSearchUser,
   } = useSearchUser()
-  const { getMenuOptionVisibility } =
-    useCustomizableMenuSettingsVisibility()
   const { showLink, handleLve, handleXD, handleWhy } = useWhy({
     inputSearchValue: inputSearchDisplayName,
   })
-  const { recalculateTotal, teammateXPBoostsFiltered } = useFilterXPBoosts(
-    {
-      data,
-      amountToSend: amountToSendParsedToNumber,
-    },
-  )
+  const { recalculateTotal } = useFilterXPBoosts({
+    data,
+    amountToSend: amountToSendParsedToNumber,
+  })
   const [$updateInput, $updateButton] = useInputPaddingButton()
 
   const userBoosts = extractXPBoosts(
@@ -180,7 +177,7 @@ function Content() {
               </CardHeader>
               <CardContent className="pt-6 px-0 space-y-4">
                 <div className="grid gap-4 px-6">
-                  <div className="space-y-2">
+                  <div className="grid gap-2">
                     <Label htmlFor="global-input-search-player">
                       {t('form.search-account.label', {
                         ns: 'general',
@@ -343,20 +340,8 @@ function Content() {
                   onUpdateTags={xpBoostsUpdateTags}
                   isDisabled={actionFormIsDisabled}
                 />
-                <Label htmlFor="amountToSend">
-                  {t('xpboosts.form.label', {
-                    limit: compactNumber(maxAmountLimitedTo),
-                  })}
-                </Label>
-                <Input
-                  placeholder={t('xpboosts.form.input.placeholder')}
-                  value={amountToSend}
-                  onChange={handleChangeAmount}
-                  disabled={actionFormIsDisabled}
-                  id="amountToSend"
-                />
               </CardContent>
-              <CardFooter className="space-x-6">
+              <CardFooter className="gap-2.5">
                 <Button
                   className="w-full"
                   onClick={handleSearch}
@@ -371,7 +356,12 @@ function Content() {
                   )}
                 </Button>
 
-                <SendBoostsSheet recalculateTotal={recalculateTotal} />
+                <SendBoostsSheet
+                  amountToSend={amountToSend}
+                  actionFormIsDisabled={actionFormIsDisabled}
+                  handleChangeAmount={handleChangeAmount}
+                  recalculateTotal={recalculateTotal}
+                />
               </CardFooter>
             </Card>
 
@@ -385,55 +375,24 @@ function Content() {
 
                 <div className="flex gap-4 max-w-lg min-w-56 mx-auto mt-5 rounded">
                   <BoostSummaryItem
-                    type="teammate"
-                    quantity={summary.teammate}
-                  />
-                  <BoostSummaryItem
                     type="personal"
                     quantity={summary.personal}
                   />
+                  <BoostSummaryItem
+                    type="teammate"
+                    quantity={summary.teammate}
+                  />
                 </div>
 
-                {data.length > 1 && (
-                  <div className="mt-5">
-                    <Input
-                      placeholder={t('form.accounts.placeholder', {
-                        ns: 'general',
-                        context: !getMenuOptionVisibility(
-                          'showTotalAccounts',
-                        )
-                          ? 'private'
-                          : undefined,
-                        total: data.length,
-                      })}
-                      value={searchValue}
-                      onChange={onChangeSearchValue}
-                    />
-                  </div>
-                )}
-
-                {filteredData.length > 0 ? (
+                {filteredData.length > 0 && (
                   <div className="gap-4 grid grid-cols-2 max-w-lg mt-5">
                     {filteredData.map((currentData) => (
                       <AccountInformation
                         data={currentData}
                         disableActions={actionFormIsDisabled}
-                        teammateXPBoostsFiltered={
-                          teammateXPBoostsFiltered[
-                            currentData.accountId
-                          ] ?? 0
-                        }
                         key={currentData.accountId}
                       />
                     ))}
-                  </div>
-                ) : (
-                  <div className="my-10 text-center text-muted-foreground">
-                    <div className="my-2">
-                      {t('form.accounts.search-empty', {
-                        ns: 'general',
-                      })}
-                    </div>
                   </div>
                 )}
               </>
@@ -448,8 +407,15 @@ function Content() {
 }
 
 function SendBoostsSheet({
+  actionFormIsDisabled,
+  amountToSend,
+  handleChangeAmount,
   recalculateTotal,
-}: Pick<ReturnType<typeof useFilterXPBoosts>, 'recalculateTotal'>) {
+}: Pick<ReturnType<typeof useFilterXPBoosts>, 'recalculateTotal'> &
+  Pick<
+    ReturnType<typeof useData>,
+    'actionFormIsDisabled' | 'amountToSend' | 'handleChangeAmount'
+  >) {
   const { t } = useTranslation(['stw-operations'])
 
   const {
@@ -504,38 +470,72 @@ function SendBoostsSheet({
         className="flex flex-col gap-2 pb-0 px-4 w-96"
         hideCloseButton
       >
-        <div className="flex justify-center w-full">
-          <SheetClose>
-            <X />
-            <span className="sr-only">Close history sidebar</span>
+        <div className="flex justify-end w-full">
+          <SheetClose className="rounded-sm opacity-70 transition-opacity hover:opacity-100">
+            <X className="size-4" />
+            <span className="sr-only">Close sidebar</span>
           </SheetClose>
         </div>
         <SheetHeader>
-          <div className="flex flex-col text-center">
-            {t('xpboosts.sidebar.title')}
-            <div className="flex gap-3 items-center mt-2 mx-auto [&_img]:size-10">
-              <figure
-                className={cn({
-                  grayscale: xpBoostType,
-                })}
-              >
-                <img src={assets('smallxpboost_gift')} />
-              </figure>
-              <Switch
-                checked={xpBoostType}
-                onCheckedChange={handleSetXPBoostsType}
-                disabled={generalIsSubmitting}
-              />
-              <figure
-                className={cn({
-                  grayscale: !xpBoostType,
-                })}
-              >
-                <img src={assets('smallxpboost')} />
-              </figure>
-            </div>
+          <div className="flex flex-col gap-2 text-center">
+            <span className="font-medium text-sm">
+              {t('xpboosts.sidebar.title')}
+            </span>
+            <Tabs
+              value={xpBoostType ? 'personal' : 'teammate'}
+              onValueChange={(value) => {
+                if (!generalIsSubmitting) {
+                  handleSetXPBoostsType(value === 'personal')
+                }
+              }}
+              className="w-full"
+            >
+              <TabsList className="grid grid-cols-2 w-full">
+                <TabsTrigger
+                  value="personal"
+                  className="gap-1.5"
+                  disabled={generalIsSubmitting}
+                >
+                  <img
+                    src={assets('smallxpboost')}
+                    className="size-4"
+                    alt=""
+                  />
+                  Personal
+                </TabsTrigger>
+                <TabsTrigger
+                  value="teammate"
+                  className="gap-1.5"
+                  disabled={generalIsSubmitting}
+                >
+                  <img
+                    src={assets('smallxpboost_gift')}
+                    className="size-4"
+                    alt=""
+                  />
+                  Teammate
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
           </div>
         </SheetHeader>
+        <div className="grid gap-1.5 px-1 pt-1">
+          <Label
+            className="text-xs"
+            htmlFor="amountToSend"
+          >
+            {t('xpboosts.form.label', {
+              limit: compactNumber(maxAmountLimitedTo),
+            })}
+          </Label>
+          <Input
+            placeholder={t('xpboosts.form.input.placeholder')}
+            value={amountToSend}
+            onChange={handleChangeAmount}
+            disabled={actionFormIsDisabled}
+            id="amountToSend"
+          />
+        </div>
         <div className="flex flex-col overflow-x-hidden overflow-y-auto">
           {xpBoostType ? (
             noPersonalBoostsData ? (
@@ -598,7 +598,7 @@ function SendBoostsSheet({
             <>
               <div className="p-1">
                 <form
-                  className="space-y-1"
+                  className="grid gap-2"
                   onSubmit={(event) => {
                     event.preventDefault()
 
@@ -856,16 +856,11 @@ function BoostSummaryItem({
 function AccountInformation({
   data,
   disableActions,
-  teammateXPBoostsFiltered,
 }: {
   data: XPBoostsDataWithAccountData
   disableActions: boolean
-  teammateXPBoostsFiltered: number
 }) {
-  const { t } = useTranslation(['stw-operations'])
-
   const {
-    amountToSendParsedToNumber,
     isDisabled,
     isZero,
     handleChangeAvailability,
@@ -875,7 +870,7 @@ function AccountInformation({
 
   return (
     <article
-      className={cn('border rounded', {
+      className={cn('bg-muted/10 border rounded-lg overflow-hidden', {
         'border-muted/20': isDisabled,
       })}
     >
@@ -901,6 +896,7 @@ function AccountInformation({
                 'action px-0 size-8 data-[state=on]:hover:bg-muted/60',
                 {
                   'data-[state=on]:bg-muted/20': isDisabled,
+                  'text-[#ff6868]/60 hover:text-[#ff6868]': !isDisabled,
                 },
               )}
               defaultPressed={isDisabled}
@@ -913,55 +909,20 @@ function AccountInformation({
           </div>
         )}
       </div>
-      <footer className="rounded-b">
-        <div
-          className={cn('border-t gap-1 grid grid-cols-2 px-1', {
-            'opacity-40': isDisabled,
-          })}
-        >
-          <AccountSummaryItem
-            type="teammate"
-            data={data}
-          />
-          <AccountSummaryItem
-            type="personal"
-            data={data}
-          />
-        </div>
-        <div
-          className={cn(
-            'border-t pt-2 px-3 text-muted-foreground text-xs',
-            {
-              'opacity-40': isDisabled,
-            },
-          )}
-        >
-          {t('xpboosts.results.options.description')}
-        </div>
-        <div
-          className={cn('flex px-1', {
-            'opacity-40': isDisabled,
-          })}
-        >
-          <div className="flex items-center py-1">
-            <figure className="flex-shrink-0 px-2">
-              <img
-                src={assets('smallxpboost_gift')}
-                className="size-5"
-              />
-            </figure>
-            <div className="flex-grow space-y-1">
-              <div className="text-muted-foreground text-xs">
-                {t('xpboosts.results.options.information', {
-                  current: compactNumber(teammateXPBoostsFiltered),
-                  total: compactNumber(data.items.teammate.quantity),
-                  amount: compactNumber(amountToSendParsedToNumber),
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <div
+        className={cn('border-t divide-y text-xs', {
+          'opacity-40': isDisabled,
+        })}
+      >
+        <AccountSummaryItem
+          type="personal"
+          data={data}
+        />
+        <AccountSummaryItem
+          type="teammate"
+          data={data}
+        />
+      </div>
     </article>
   )
 }
@@ -976,20 +937,20 @@ function AccountSummaryItem({
   const isPersonal = type === 'personal'
 
   return (
-    <div className="flex items-center py-1 last:border-l">
-      <figure className="flex-shrink-0 px-2">
+    <div className="flex gap-2 items-center justify-between px-3 py-1.5">
+      <div className="flex gap-1.5 items-center min-w-0">
         <img
           src={assets(`smallxpboost${isPersonal ? '' : '_gift'}`)}
-          className="size-5"
+          className="shrink-0 size-4"
+          alt=""
         />
-      </figure>
-      <div className="flex-grow space-y-1">
-        <div className="flex max-w-20 relative text-muted-foreground text-xs">
-          <span className="truncate">
-            {compactNumber(data.items[type]?.quantity)}
-          </span>
-        </div>
+        <span className="text-muted-foreground truncate">
+          {isPersonal ? 'Personal' : 'Teammate'}
+        </span>
       </div>
+      <span className="font-medium shrink-0 tabular-nums">
+        {compactNumber(data.items[type]?.quantity)}
+      </span>
     </div>
   )
 }

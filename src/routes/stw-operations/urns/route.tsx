@@ -1,6 +1,6 @@
 // import { UpdateIcon } from '@radix-ui/react-icons'
 import { createRoute } from '@tanstack/react-router'
-import { Trash2 } from 'lucide-react'
+import { Info, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
@@ -78,49 +78,46 @@ export function Content() {
 
   return (
     <div className="flex flex-grow">
-      <div className="flex flex-col items-center justify-center w-full">
+      <div className="flex flex-col items-center w-full">
         <Card className="max-w-lg w-full">
           <CardHeader className="border-b">
-            <CardDescription className="border-l-4 pl-2">
-              {t('urns.note')}
-            </CardDescription>
             <CardDescription>{t('urns.description')}</CardDescription>
+            <CardDescription className="flex gap-1.5 items-center pt-1 text-xs">
+              <Info className="shrink-0 size-3.5" />
+              <span>{t('urns.note')}</span>
+            </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4 pt-6">
-            <div className="grid gap-4">
-              <div className="space-y-2">
-                <Combobox
-                  className="max-w-full"
-                  placeholder={t('form.accounts.select', {
-                    ns: 'general',
-                  })}
-                  placeholderSearch={t('form.accounts.placeholder', {
-                    ns: 'general',
-                    context: !getMenuOptionVisibility('showTotalAccounts')
-                      ? 'private'
-                      : undefined,
-                    total: options.length,
-                  })}
-                  emptyPlaceholder={t('form.accounts.no-options', {
-                    ns: 'general',
-                  })}
-                  emptyContent={t('form.accounts.search-empty', {
-                    ns: 'general',
-                  })}
-                  options={options}
-                  value={[]}
-                  customFilter={customFilter}
-                  onChange={() => {}}
-                  onSelectItem={onSelectItem}
-                  emptyContentClassname="py-6 text-center text-sm"
-                  disabled={accountSelectorIsDisabled}
-                  disabledItem={accountSelectorIsDisabled}
-                  inputSearchIsDisabled={accountSelectorIsDisabled}
-                  hideInputSearchWhenOnlyOneOptionIsAvailable
-                  hideSelectorOnSelectItem
-                />
-              </div>
-            </div>
+            <Combobox
+              className="max-w-full"
+              placeholder={t('form.accounts.select', {
+                ns: 'general',
+              })}
+              placeholderSearch={t('form.accounts.placeholder', {
+                ns: 'general',
+                context: !getMenuOptionVisibility('showTotalAccounts')
+                  ? 'private'
+                  : undefined,
+                total: options.length,
+              })}
+              emptyPlaceholder={t('form.accounts.no-options', {
+                ns: 'general',
+              })}
+              emptyContent={t('form.accounts.search-empty', {
+                ns: 'general',
+              })}
+              options={options}
+              value={[]}
+              customFilter={customFilter}
+              onChange={() => {}}
+              onSelectItem={onSelectItem}
+              emptyContentClassname="py-6 text-center text-sm"
+              disabled={accountSelectorIsDisabled}
+              disabledItem={accountSelectorIsDisabled}
+              inputSearchIsDisabled={accountSelectorIsDisabled}
+              hideInputSearchWhenOnlyOneOptionIsAvailable
+              hideSelectorOnSelectItem
+            />
           </CardContent>
         </Card>
 

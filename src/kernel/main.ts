@@ -58,7 +58,7 @@ import { DevicesAuthManager } from './core/devices-auth'
 import { EULATracking } from './core/eula-tracking'
 import { FriendsManagement } from './core/friends'
 import { DeviceAuthCheck } from './core/device-auth-check'
-import { VBucksGrind } from './core/vbucks-grind'
+import { VBucksTracker } from './core/vbucks-tracker'
 import { KeyboardBindings } from './core/keyboard-bindings'
 import { ExplorerProfiles, type BrowserId } from './core/explorer-profiles'
 import { FortniteLauncher } from './core/launcher'
@@ -123,13 +123,13 @@ ipcMain.handle('keyboard-bindings:test', async (_, id: string) => {
 })
 
 ipcMain.handle(
-  'vbucks-grind:check',
+  'vbucks-tracker:check',
   async (_, accountIds: Array<string>) => {
     if (!Array.isArray(accountIds)) {
       return []
     }
 
-    return VBucksGrind.check(
+    return VBucksTracker.check(
       accountIds.filter((item) => typeof item === 'string'),
     )
   },

@@ -1,19 +1,19 @@
 {
-  "description": "Manage XP Boosts of the selected accounts.",
+  "description": "Manage XP Boosts for the selected accounts.",
   "form": {
-    "label": "Amount of XP Boosts to send (limited to {{limit}})",
+    "label": "Amount of XP Boosts (max {{limit}})",
     "input": {
       "placeholder": "Example: 123"
     },
     "refetch": "Refetch Boosts Data",
-    "see-boosts": "See Boosts",
-    "send-boosts": "Send Boosts"
+    "see-boosts": "View Boosts",
+    "send-boosts": "Use Boosts"
   },
   "top-search": {
     "description": "Display basic information about a player."
   },
   "sidebar": {
-    "title": "Which XP Boosts do you want to use?",
+    "title": "Select XP Boost type",
     "personal": {
       "description": "All of these accounts will use XP boosts:",
       "submit-button": "Consume {{total}} XP Boost/s on each account"
@@ -31,8 +31,8 @@
       "title": "Summary of {{total}} account/s"
     },
     "options": {
-      "description": "Teammate XP Boosts to use:",
-      "information": "{{current}}/{{total}} of a total of {{amount}}"
+      "description": "Teammate boosts to send",
+      "information": "Using {{current}} of {{total}}"
     }
   },
   "notifications": {

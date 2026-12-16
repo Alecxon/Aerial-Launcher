@@ -191,8 +191,7 @@ export function useData() {
     isSubmitting ||
     isSubmittingPersonal ||
     isSubmittingTeammate ||
-    !areThereAccounts ||
-    amountToSendIsInvalid
+    !areThereAccounts
   const actionFormIsDisabled =
     isSubmitting || isSubmittingPersonal || isSubmittingTeammate
 
@@ -468,7 +467,7 @@ export function useSendBoostsSheet({
 
   const noPersonalBoostsData = dataFilterByPersonalType.length <= 0
   const noTeammateBoostsData = dataFilterByTeammateType.length <= 0
-  const sendBoostsButtonIsDisabled = isSubmitting
+  const sendBoostsButtonIsDisabled = isSubmitting || data.length <= 0
   const generalIsSubmitting =
     isSubmitting || isSubmittingPersonal || isSubmittingTeammate
   const consumePersonalBoostsButtonIsDisabled =

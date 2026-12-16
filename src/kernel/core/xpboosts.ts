@@ -398,7 +398,10 @@ export class XPBoostsManager {
         }
       }
     } else {
-      defaultResponse.errorMessage = `${response.errorMessage}`
+      defaultResponse.errorMessage =
+        response.errorMessage !== null && response.errorMessage !== undefined
+          ? String(response.errorMessage)
+          : null
     }
 
     sendDefaultResponse()

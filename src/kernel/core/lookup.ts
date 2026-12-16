@@ -45,7 +45,10 @@ export class LookupManager {
       const accessToken = await Authentication.verifyAccessToken(account)
 
       if (!accessToken) {
-        return defaultResponse
+        return {
+          ...defaultResponse,
+          errorMessage: 'Selected account could not be authenticated',
+        }
       }
 
       if (displayName.length >= 28 && displayName.length <= 34) {

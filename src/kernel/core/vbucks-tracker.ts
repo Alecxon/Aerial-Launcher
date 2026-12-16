@@ -10,7 +10,7 @@ import {
 
 import { getQueryProfile } from '../../services/endpoints/mcp'
 
-export type VBucksGrindQuest = {
+export type VBucksTrackerQuest = {
   questId: string
   templateId: string
   name: string
@@ -21,11 +21,11 @@ export type VBucksGrindQuest = {
   progress: number
 }
 
-export type VBucksGrindAccount = {
+export type VBucksTrackerAccount = {
   accountId: string
   available: boolean
   founder: boolean
-  quests: Array<VBucksGrindQuest>
+  quests: Array<VBucksTrackerQuest>
   /**
    * missionAlertGuid of every alert this account already claimed
    */
@@ -47,14 +47,14 @@ function startOfUtcDay(now = new Date()) {
  * One campaign profile request per account gives both the daily quests
  * and the mission alerts it already claimed.
  */
-export class VBucksGrind {
+export class VBucksTracker {
   static async check(
     accountIds: Array<string>,
-  ): Promise<Array<VBucksGrindAccount>> {
+  ): Promise<Array<VBucksTrackerAccount>> {
     const accounts = accountIds
       .map((accountId) => AccountsManager.getAccountById(accountId))
       .filter((account): account is AccountData => !!account)
-    const results: Array<VBucksGrindAccount> = []
+    const results: Array<VBucksTrackerAccount> = []
     let index = 0
 
     const worker = async () => {
@@ -62,7 +62,7 @@ export class VBucksGrind {
         const account = accounts[index++]
 
         if (account) {
-          results.push(await VBucksGrind.checkAccount(account))
+          results.push(await VBucksTracker.checkAccount(account))
         }
       }
     }
@@ -74,8 +74,8 @@ export class VBucksGrind {
     return results
   }
 
-  static async checkAccount(account: AccountData): Promise<VBucksGrindAccount> {
-    const result: VBucksGrindAccount = {
+  static async checkAccount(account: AccountData): Promise<VBucksTrackerAccount> {
+    const result: VBucksTrackerAccount = {
       accountId: account.accountId,
       available: false,
       founder: false,

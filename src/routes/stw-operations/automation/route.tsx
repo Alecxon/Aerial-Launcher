@@ -26,9 +26,18 @@ import {
   CardHeader,
 } from '../../../components/ui/card'
 import { Switch } from '../../../components/ui/switch'
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '../../../components/ui/tabs'
 import { GoToTop } from '../../../components/go-to-top'
 
 import { Route as RootRoute } from '../../__root'
+import { Content as AutoLlamasContent } from '../auto-llamas/route'
+import { AutoDailiesContent } from '../daily-quests/route'
+import { Content as AutoPinUrnsContent } from '../urns/route'
 
 import { useGetAccounts } from '../../../hooks/accounts'
 import { useGetGroups } from '../../../hooks/groups'
@@ -67,7 +76,63 @@ export const Route = createRoute({
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <Content />
+        <Tabs
+          defaultValue="auto-kick"
+          className="flex flex-col flex-grow gap-4 w-full"
+        >
+          <div className="flex justify-center w-full">
+            <TabsList className="flex max-w-lg w-full">
+              <TabsTrigger
+                className="flex-auto"
+                value="auto-kick"
+              >
+                Auto-Kick
+              </TabsTrigger>
+              <TabsTrigger
+                className="flex-auto"
+                value="auto-llamas"
+              >
+                {t('stw-operations.options.auto-llamas')}
+              </TabsTrigger>
+              <TabsTrigger
+                className="flex-auto"
+                value="auto-pin-urns"
+              >
+                {t('stw-operations.options.auto-pin-urns')}
+              </TabsTrigger>
+              <TabsTrigger
+                className="flex-auto"
+                value="auto-dailies"
+              >
+                Auto-Dailies
+              </TabsTrigger>
+            </TabsList>
+          </div>
+          <TabsContent
+            value="auto-kick"
+            className="flex flex-col flex-grow mt-0"
+          >
+            <Content />
+          </TabsContent>
+          <TabsContent
+            value="auto-llamas"
+            className="flex flex-col flex-grow mt-0"
+          >
+            <AutoLlamasContent />
+          </TabsContent>
+          <TabsContent
+            value="auto-pin-urns"
+            className="flex flex-col flex-grow mt-0"
+          >
+            <AutoPinUrnsContent />
+          </TabsContent>
+          <TabsContent
+            value="auto-dailies"
+            className="flex flex-col flex-grow mt-0"
+          >
+            <AutoDailiesContent />
+          </TabsContent>
+        </Tabs>
       </>
     )
   },
@@ -222,9 +287,9 @@ export function Content() {
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col items-center max-w-[1680px] mx-auto px-4 md:px-6 py-4 w-full">
+        <div className="flex flex-col items-center w-full">
           <Card
-            className="max-w-2xl w-full"
+            className="max-w-lg w-full"
             id="selector-card"
           >
             <CardHeader className="border-b">
@@ -257,63 +322,9 @@ export function Content() {
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-6 space-y-4">
-              <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-                <div className="flex-1 min-w-0">
-                  <Combobox
-                    className="max-w-full"
-                    emptyPlaceholder={t('form.accounts.no-options', {
-                      ns: 'general',
-                    })}
-                    emptyContent={t('form.accounts.search-empty', {
-                      ns: 'general',
-                    })}
-                    placeholder={t('form.accounts.select', {
-                      ns: 'general',
-                    })}
-                    placeholderSearch={t('form.accounts.placeholder', {
-                      ns: 'general',
-                      context: !getMenuOptionVisibility(
-                        'showTotalAccounts',
-                      )
-                        ? 'private'
-                        : undefined,
-                      total: options.length,
-                    })}
-                    options={options}
-                    value={[]}
-                    customFilter={customFilter}
-                    onChange={() => {}}
-                    onSelectItem={onSelectItem}
-                    emptyContentClassname="py-6 text-center text-sm"
-                    disabled={accountSelectorIsDisabled}
-                    disabledItem={accountSelectorIsDisabled}
-                    inputSearchIsDisabled={accountSelectorIsDisabled}
-                    hideInputSearchWhenOnlyOneOptionIsAvailable
-                    hideSelectorOnSelectItem
-                  />
-                </div>
-                <div className="flex gap-2 shrink-0">
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={handleReloadAll}
-                    disabled={accounts.length <= 0}
-                  >
-                    {t('stw-operations:auto-kick.actions.restart-all')}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={handleRemoveAll}
-                    disabled={accounts.length <= 0}
-                  >
-                    {t('stw-operations:auto-kick.actions.remove-all')}
-                  </Button>
-                </div>
-              </div>
-
-              <div className="border-t pt-4">
+              <div>
                 <div className="flex items-center gap-1.5 mb-2">
+                  <span className="font-medium text-sm">Helper account</span>
                   <InfoTip
                     label="Helper account information"
                     side="top"
@@ -377,7 +388,6 @@ export function Content() {
                   </div>
                   <Button
                     type="button"
-                    size="sm"
                     variant="secondary"
                     className="shrink-0"
                     onClick={() => setHelperAccountId('')}
@@ -428,43 +438,82 @@ export function Content() {
                     </Button>
                   </div>
                 )}
-                {!helperAccount && (
-                  <p className="mt-1.5 text-[11px] text-muted-foreground">
-                    No helper selected — Auto-Kick will still work in
-                    parties of 2+ players, but will not leave solo missions.
-                  </p>
+              </div>
+
+              <div className="border-t pt-4 space-y-3">
+                <h3 className="font-medium text-sm">Accounts</h3>
+                <Combobox
+                  className="max-w-full"
+                  emptyPlaceholder={t('form.accounts.no-options', {
+                    ns: 'general',
+                  })}
+                  emptyContent={t('form.accounts.search-empty', {
+                    ns: 'general',
+                  })}
+                  placeholder={t('form.accounts.select', {
+                    ns: 'general',
+                  })}
+                  placeholderSearch={t('form.accounts.placeholder', {
+                    ns: 'general',
+                    context: !getMenuOptionVisibility('showTotalAccounts')
+                      ? 'private'
+                      : undefined,
+                    total: options.length,
+                  })}
+                  options={options}
+                  value={[]}
+                  customFilter={customFilter}
+                  onChange={() => {}}
+                  onSelectItem={onSelectItem}
+                  emptyContentClassname="py-6 text-center text-sm"
+                  disabled={accountSelectorIsDisabled}
+                  disabledItem={accountSelectorIsDisabled}
+                  inputSearchIsDisabled={accountSelectorIsDisabled}
+                  hideInputSearchWhenOnlyOneOptionIsAvailable
+                  hideSelectorOnSelectItem
+                />
+                <div className="gap-2 grid grid-cols-2">
+                  <Button
+                    variant="secondary"
+                    onClick={handleReloadAll}
+                    disabled={accounts.length <= 0}
+                  >
+                    {t('stw-operations:auto-kick.actions.restart-all')}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={handleRemoveAll}
+                    disabled={accounts.length <= 0}
+                  >
+                    {t('stw-operations:auto-kick.actions.remove-all')}
+                  </Button>
+                </div>
+                {accounts.length > 0 && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+                    {allAccountsOptions.map(({ type, label }) => {
+                      const allEnabled = isActionEnabledForAll(type)
+
+                      return (
+                        <div
+                          key={type}
+                          className="flex items-center gap-2"
+                        >
+                          <span className="text-muted-foreground">{label}</span>
+                          <Switch
+                            checked={allEnabled}
+                            onCheckedChange={() =>
+                              handleToggleActionForAll(type)
+                            }
+                          />
+                        </div>
+                      )
+                    })}
+                  </div>
                 )}
               </div>
 
-              <div className="border-t pt-4 space-y-2">
-                <h3 className="font-medium text-sm">
-                  {t('auto-kick.all-accounts.title')}
-                </h3>
-                {allAccountsOptions.map(({ type, label }) => {
-                  const allEnabled = isActionEnabledForAll(type)
-
-                  return (
-                    <div
-                      key={type}
-                      className="flex items-center justify-between gap-3 text-sm"
-                    >
-                      <span>{label}</span>
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant={allEnabled ? 'outline' : 'secondary'}
-                        className="h-7 min-w-28 text-xs"
-                        onClick={() => handleToggleActionForAll(type)}
-                        disabled={accounts.length <= 0}
-                      >
-                        {allEnabled
-                          ? t('auto-kick.all-accounts.disable-all')
-                          : t('auto-kick.all-accounts.enable-all')}
-                      </Button>
-                    </div>
-                  )
-                })}
-                <div className="flex items-center justify-between gap-4 pt-1 text-sm">
+              <div className="border-t pt-4">
+                <div className="flex items-center justify-between gap-4 text-sm">
                   <span>
                     {t('auto-kick.all-accounts.hide-br-xp.label')}
                     <span className="block mt-0.5 text-muted-foreground text-xs">
@@ -480,7 +529,7 @@ export function Content() {
             </CardContent>
           </Card>
 
-          <div className="gap-4 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] mt-6 w-full">
+          <div className="gap-4 grid grid-cols-1 sm:grid-cols-2 max-w-lg mt-5 w-full">
             {accounts.map((account) => {
               const current = selectedAccounts[account.accountId]
               const isLoading =

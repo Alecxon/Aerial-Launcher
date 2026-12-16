@@ -2,6 +2,7 @@ import type { SelectOptionGroup } from '../../../components/ui/third-party/exten
 
 import { Cross2Icon, UpdateIcon } from '@radix-ui/react-icons'
 import { createRoute } from '@tanstack/react-router'
+import { Info } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import dailyQuestsTotal from '../../../data/dailiy-quests.json'
@@ -25,7 +26,6 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from '../../../components/ui/card'
 import { Switch } from '../../../components/ui/switch'
 import { InputTags } from '../../../components/ui/third-party/extended/input-tags'
@@ -35,7 +35,6 @@ import { parseResource } from '../../../lib/parsers/resources'
 import { cn, parseCustomDisplayName } from '../../../lib/utils'
 
 import { useDailyQuestsData } from './-hooks'
-import { VBucksGrind } from './-vbucks-grind'
 
 export const Route = createRoute({
   getParentRoute: () => RootRoute,
@@ -155,208 +154,88 @@ function Content() {
     handleClaim,
     handleFetch,
     handleReroll,
-    handleUpdateReplaceQuests,
-    updateAutomation,
   } = useDailyQuestsData()
-
-  const questOption = (questKey: string) => ({
-    label: t(`daily-quests.quests.${questKey}`),
-    value: questKey,
-  })
-  const replaceQuests = automation?.replaceQuests ?? []
-  // Selected quests leave the menu and show up in the list below it
-  const replaceQuestGroups: Array<SelectOptionGroup> = questSections
-    .map((section) => ({
-      label: t(`daily-quests.automation.sections.${section}`),
-      options: Object.keys(dailyQuestsTotal)
-        .filter(
-          (questKey) =>
-            getQuestSection(questKey) === section &&
-            !replaceQuests.includes(questKey),
-        )
-        .map(questOption),
-    }))
-    .filter((group) => group.options.length > 0)
 
   return (
     <>
       <div className="flex flex-grow mb-10">
-        <div className="flex flex-col gap-4 items-center w-full">
-          <div className="max-w-2xl w-full xl:max-w-6xl">
-            <VBucksGrind />
-          </div>
-          <div className="gap-4 grid items-start max-w-2xl w-full xl:grid-cols-2 xl:max-w-6xl">
-            <div className="space-y-4">
-              <Card className="w-full">
-                <CardHeader className="border-b">
-                  <CardTitle className="text-lg">
-                    {t('daily-quests.select-accounts.title')}
-                  </CardTitle>
-                  <CardDescription>
-                    {t('daily-quests.description')}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="grid gap-4 pt-6">
-                  <AccountSelectors
-                    accounts={{
-                      options: accounts,
-                      value: parsedSelectedAccounts,
-                    }}
-                    tags={{
-                      options: tags,
-                      value: parsedSelectedTags,
-                    }}
-                    onUpdateAccounts={dailyQuestsUpdateAccounts}
-                    onUpdateTags={dailyQuestsUpdateTags}
-                  />
-                </CardContent>
-                <CardFooter>
-                  <Button
-                    className="w-full"
-                    onClick={handleFetch}
-                    disabled={fetchButtonIsDisabled}
-                    id="load-dailies-button"
-                  >
-                    {isLoading ? (
-                      <UpdateIcon className="animate-spin" />
-                    ) : (
-                      t('daily-quests.form.submit-button')
-                    )}
-                  </Button>
-                </CardFooter>
-              </Card>
-
-              <Card className="w-full">
-                <CardHeader className="border-b">
-                  <CardTitle className="text-lg">
-                    {t('daily-quests.automation.title')}
-                  </CardTitle>
-                  <CardDescription>
-                    {t('daily-quests.automation.description')}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="pt-6 space-y-4">
-                  <Button
-                    className="w-full"
-                    onClick={handleClaim}
-                    disabled={claimButtonIsDisabled}
-                  >
-                    {isClaiming ? (
-                      <UpdateIcon className="animate-spin" />
-                    ) : (
-                      t('daily-quests.form.claim-button')
-                    )}
-                  </Button>
-                  <div className="flex items-center justify-between">
-                    <span className="pr-5">
-                      {t('daily-quests.automation.auto-claim')}
-                    </span>
-                    <Switch
-                      checked={automation?.autoClaim ?? false}
-                      disabled={!automation}
-                      onCheckedChange={(checked) =>
-                        updateAutomation({ autoClaim: checked })
-                      }
-                    />
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="pr-5">
-                      {t('daily-quests.automation.auto-replace')}
-                    </span>
-                    <Switch
-                      checked={automation?.autoReplace ?? false}
-                      disabled={!automation}
-                      onCheckedChange={(checked) =>
-                        updateAutomation({ autoReplace: checked })
-                      }
-                    />
-                  </div>
-                  {automation?.autoReplace && (
-                    <div className="space-y-2">
-                      <InputTags
-                        placeholder={t(
-                          'daily-quests.automation.replace-list',
-                        )}
-                        options={replaceQuestGroups}
-                        value={[]}
-                        onChange={(values) =>
-                          handleUpdateReplaceQuests([
-                            ...replaceQuests,
-                            ...values.map(({ value }) => value),
-                          ])
-                        }
-                      />
-                      {replaceQuests.length > 0 && (
-                        <ul className="border divide-y rounded-md">
-                          {replaceQuests.map((questKey) => (
-                            <li
-                              key={questKey}
-                              className="flex gap-2 items-center justify-between px-3 py-1.5"
-                            >
-                              <span className="min-w-0 text-red-400 text-xs truncate">
-                                {t(`daily-quests.quests.${questKey}`)}
-                              </span>
-                              <button
-                                type="button"
-                                className="flex-shrink-0 hover:text-red-400 rounded text-muted-foreground transition-colors"
-                                title={t('daily-quests.automation.remove')}
-                                onClick={() =>
-                                  handleUpdateReplaceQuests(
-                                    replaceQuests.filter(
-                                      (key) => key !== questKey,
-                                    ),
-                                  )
-                                }
-                              >
-                                <Cross2Icon className="size-3.5" />
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  )}
-                  <p className="text-muted-foreground text-xs">
-                    {t('daily-quests.automation.pin-note')}
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-
-            <Card className="w-full">
-              <CardHeader className="border-b">
-                <CardDescription>
-                  {t('daily-quests.list.description')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pt-6">
-                {dailyQuests.length <= 0 ? (
-                  <div className="text-sm text-muted-foreground">
-                    {t('daily-quests.list.empty')}
-                  </div>
+        <div
+          className={cn(
+            'flex flex-col gap-5 items-center w-full',
+            dailyQuests.length === 0 && 'justify-center',
+          )}
+        >
+          <Card className="max-w-lg w-full">
+            <CardHeader className="border-b">
+              <CardDescription>
+                {t('daily-quests.description')}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-4 pt-6">
+              <AccountSelectors
+                accounts={{
+                  options: accounts,
+                  value: parsedSelectedAccounts,
+                }}
+                tags={{
+                  options: tags,
+                  value: parsedSelectedTags,
+                }}
+                onUpdateAccounts={dailyQuestsUpdateAccounts}
+                onUpdateTags={dailyQuestsUpdateTags}
+              />
+            </CardContent>
+            <CardFooter className="gap-2.5 grid grid-cols-1 sm:grid-cols-2">
+              <Button
+                className="w-full"
+                onClick={handleFetch}
+                disabled={fetchButtonIsDisabled}
+                id="load-dailies-button"
+              >
+                {isLoading ? (
+                  <UpdateIcon className="animate-spin" />
                 ) : (
-                  <div className="space-y-3">
-                    {dailyQuests.map((account) => {
-                      const accountData = accountList[account.accountId]
-                      const displayName = accountData
-                        ? parseCustomDisplayName(accountData)
-                        : account.accountId
+                  t('daily-quests.form.submit-button')
+                )}
+              </Button>
+              <Button
+                className="w-full"
+                variant="secondary"
+                onClick={handleClaim}
+                disabled={claimButtonIsDisabled}
+              >
+                {isClaiming ? (
+                  <UpdateIcon className="animate-spin" />
+                ) : (
+                  t('daily-quests.form.claim-button')
+                )}
+              </Button>
+            </CardFooter>
+          </Card>
 
-                      return (
-                        <div
-                          key={account.accountId}
-                          className="bg-muted/10 border flex flex-col min-w-0 rounded-lg"
-                        >
-                          <div className="border-b flex gap-2 items-center justify-between px-3 py-2">
-                            <h4 className="font-semibold text-sm truncate">
-                              {displayName}
-                            </h4>
-                            <span className="shrink-0 text-[11px] text-muted-foreground">
-                              {t('daily-quests.list.rerolls', {
-                                count: account.rerolls,
-                              })}
-                            </span>
-                          </div>
+          {dailyQuests.length > 0 && (
+            <div className="grid gap-4 max-w-lg w-full">
+              {dailyQuests.map((account) => {
+                const accountData = accountList[account.accountId]
+                const displayName = accountData
+                  ? parseCustomDisplayName(accountData)
+                  : account.accountId
+
+                return (
+                  <article
+                    key={account.accountId}
+                    className="bg-muted/10 border flex flex-col min-w-0 rounded-lg"
+                  >
+                    <div className="bg-muted-foreground/5 border-b flex gap-2 items-center justify-between px-3 py-2">
+                      <h4 className="font-semibold text-sm truncate">
+                        {displayName}
+                      </h4>
+                      <span className="shrink-0 text-[11px] text-muted-foreground">
+                        {t('daily-quests.list.rerolls', {
+                          count: account.rerolls,
+                        })}
+                      </span>
+                    </div>
 
                           <div className="p-2 space-y-1">
                             {account.errorMessage ? (
@@ -384,6 +263,9 @@ function Content() {
                                   automation?.replaceQuests.includes(
                                     questKey,
                                   ) ?? false
+                                const total = (
+                                  dailyQuestsTotal as Record<string, number>
+                                )[questKey]
 
                                 return (
                                   <div
@@ -393,14 +275,22 @@ function Content() {
                                       isUnwanted && 'bg-red-500/5',
                                     )}
                                   >
-                                    <p
-                                      className="flex-1 font-medium min-w-0 text-xs truncate"
+                                    <div
+                                      className="flex flex-1 gap-1.5 items-center min-w-0"
                                       title={quest.templateId}
                                     >
-                                      {t(`daily-quests.quests.${questKey}`, {
-                                        defaultValue: quest.name,
-                                      })}
-                                    </p>
+                                      <p className="font-medium min-w-0 text-xs truncate">
+                                        {t(`daily-quests.quests.${questKey}`, {
+                                          defaultValue: quest.name,
+                                        })}
+                                      </p>
+                                      {total !== undefined && (
+                                        <span className="shrink-0 tabular-nums text-[11px] text-muted-foreground">
+                                          [{Math.min(quest.progress, total)}/
+                                          {total}]
+                                        </span>
+                                      )}
+                                    </div>
 
                                     {reward && (
                                       <span className="flex gap-1 items-center shrink-0 text-[11px] text-muted-foreground">
@@ -439,18 +329,152 @@ function Content() {
                               })
                             )}
                           </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </div>
+                  </article>
+                )
+              })}
+            </div>
+          )}
         </div>
       </div>
 
       <GoToTop containerId="load-dailies-button" />
     </>
+  )
+}
+
+export function AutoDailiesContent() {
+  const { t } = useTranslation(['stw-operations', 'general'])
+
+  const {
+    accounts,
+    automation,
+    parsedSelectedAccounts,
+    parsedSelectedTags,
+    tags,
+
+    dailyQuestsUpdateAccounts,
+    dailyQuestsUpdateTags,
+    handleUpdateReplaceQuests,
+    updateAutomation,
+  } = useDailyQuestsData()
+
+  const questOption = (questKey: string) => ({
+    label: t(`daily-quests.quests.${questKey}`),
+    value: questKey,
+  })
+  const replaceQuests = automation?.replaceQuests ?? []
+  // Selected quests leave the menu and show up in the list below it
+  const replaceQuestGroups: Array<SelectOptionGroup> = questSections
+    .map((section) => ({
+      label: t(`daily-quests.automation.sections.${section}`),
+      options: Object.keys(dailyQuestsTotal)
+        .filter(
+          (questKey) =>
+            getQuestSection(questKey) === section &&
+            !replaceQuests.includes(questKey),
+        )
+        .map(questOption),
+    }))
+    .filter((group) => group.options.length > 0)
+
+  return (
+    <div className="flex flex-grow">
+      <div className="flex items-start justify-center w-full">
+        <Card className="max-w-lg w-full">
+          <CardHeader className="border-b">
+            <CardDescription>
+              {t('daily-quests.automation.description')}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="pt-6 space-y-4">
+            <div className="grid gap-4">
+              <AccountSelectors
+                accounts={{
+                  options: accounts,
+                  value: parsedSelectedAccounts,
+                }}
+                tags={{
+                  options: tags,
+                  value: parsedSelectedTags,
+                }}
+                onUpdateAccounts={dailyQuestsUpdateAccounts}
+                onUpdateTags={dailyQuestsUpdateTags}
+              />
+            </div>
+            <div className="border-t pt-4 space-y-4">
+              <div className="flex items-center justify-between text-sm">
+                <span className="pr-5">
+                  {t('daily-quests.automation.auto-claim')}
+                </span>
+                <Switch
+                  checked={automation?.autoClaim ?? false}
+                  disabled={!automation}
+                  onCheckedChange={(checked) =>
+                    updateAutomation({ autoClaim: checked })
+                  }
+                />
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <span className="pr-5">
+                  {t('daily-quests.automation.auto-replace')}
+                </span>
+                <Switch
+                  checked={automation?.autoReplace ?? false}
+                  disabled={!automation}
+                  onCheckedChange={(checked) =>
+                    updateAutomation({ autoReplace: checked })
+                  }
+                />
+              </div>
+              {automation?.autoReplace && (
+                <div className="space-y-2">
+                  <InputTags
+                    placeholder={t('daily-quests.automation.replace-list')}
+                    options={replaceQuestGroups}
+                    value={[]}
+                    onChange={(values) =>
+                      handleUpdateReplaceQuests([
+                        ...replaceQuests,
+                        ...values.map(({ value }) => value),
+                      ])
+                    }
+                  />
+                  {replaceQuests.length > 0 && (
+                    <ul className="border divide-y rounded-md">
+                      {replaceQuests.map((questKey) => (
+                        <li
+                          key={questKey}
+                          className="flex gap-2 items-center justify-between px-3 py-1.5"
+                        >
+                          <span className="min-w-0 text-red-400 text-xs truncate">
+                            {t(`daily-quests.quests.${questKey}`)}
+                          </span>
+                          <button
+                            type="button"
+                            className="flex-shrink-0 hover:text-red-400 rounded text-muted-foreground transition-colors"
+                            title={t('daily-quests.automation.remove')}
+                            onClick={() =>
+                              handleUpdateReplaceQuests(
+                                replaceQuests.filter((key) => key !== questKey),
+                              )
+                            }
+                          >
+                            <Cross2Icon className="size-3.5" />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+              <p className="flex gap-1.5 items-center text-muted-foreground text-xs">
+                <Info className="shrink-0 size-3.5" />
+                <span>{t('daily-quests.automation.pin-note')}</span>
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
   )
 }

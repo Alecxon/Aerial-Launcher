@@ -1,8 +1,8 @@
 {
-  "description": "This feature is useful if you want to unlock shield defense rewards like survivor squad slots, defenders, etc. even if they haven't been completed yet.",
-  "note": "Note: This will NOT claim V-Bucks or complete your stormshield defenses, you will only get the rewards mentioned above.",
+  "description": "Unlock Storm Shield Defense rewards like survivor squad slots and defenders for the selected accounts, even if they aren't completed yet.",
+  "note": "Does NOT claim V-Bucks or complete your Storm Shield Defenses, only unlocks the progression rewards above.",
   "form": {
     "submit-button": "Unlock",
-    "clear-button": "Clear Selections"
+    "clear-button": "Clear Results"
   }
 }

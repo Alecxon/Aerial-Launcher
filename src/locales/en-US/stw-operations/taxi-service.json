@@ -1,6 +1,7 @@
 {
   "main": {
-    "note": "Only use NEW accounts as Taxis",
+    "note": "Note: Only use new accounts as Taxis.",
+    "description": "Turn the selected accounts into Taxis to access higher or lower power level zones.",
     "actions": {
       "restart-all": "Restart All Taxis",
       "remove-all": "Remove All Taxis"
