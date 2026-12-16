@@ -12,12 +12,11 @@ import { UpdateIcon } from '@radix-ui/react-icons'
 import { toast } from 'sonner'
 
 import { Button } from '../../../../components/ui/button'
+import { Card, CardContent, CardHeader } from '../../../../components/ui/card'
 
 import { useIncomingColumns } from '../-columns'
 
 import { useFriendsManagementActions } from '../../../../hooks/management/friends'
-
-import { numberWithCommaSeparator } from '../../../../lib/parsers/numbers'
 
 import { PlayerPanel } from './-player-panel'
 
@@ -89,51 +88,18 @@ export function IncomingSection({
     rowId: 'accountId',
   })
 
+  if (data.length === 0) {
+    return (
+      <Card className="w-full">
+        <CardContent className="py-8 text-center text-muted-foreground text-sm">
+          No incoming requests.
+        </CardContent>
+      </Card>
+    )
+  }
+
   return (
-    <div className="space-y-5">
-      <div className="leading-none text-center uppercase">
-        Total Incoming
-        <div className="flex font-bold gap-1 items-center justify-center text-4xl">
-          {numberWithCommaSeparator(data.length)}
-        </div>
-      </div>
-
-      <div className="flex flex-wrap gap-3 items-center justify-center max-w-lg w-full">
-        <Button
-          size="sm"
-          variant={armed === 'accept' ? 'default' : 'secondary'}
-          className="gap-1.5"
-          disabled={buttonsDisabled}
-          onClick={handleRespondAll('accept')}
-        >
-          {running === 'accept' && <UpdateIcon className="animate-spin size-4" />}
-          {armed === 'accept'
-            ? `Confirm: accept ${data.length}`
-            : `Accept all (${data.length})`}
-        </Button>
-        <Button
-          size="sm"
-          variant={armed === 'decline' ? 'destructive' : 'secondary'}
-          className="gap-1.5"
-          disabled={buttonsDisabled}
-          onClick={handleRespondAll('decline')}
-        >
-          {running === 'decline' && (
-            <UpdateIcon className="animate-spin size-4" />
-          )}
-          {armed === 'decline'
-            ? `Confirm: decline ${data.length}`
-            : `Decline all (${data.length})`}
-        </Button>
-      </div>
-
-      <div className="flex gap-3 items-center max-w-lg w-full">
-        <CustomSearch
-          table={table}
-          isDisabled={data.length <= 0}
-        />
-      </div>
-
+    <div className="space-y-3">
       {openId && (
         <PlayerPanel
           key={openId}
@@ -142,19 +108,57 @@ export function IncomingSection({
         />
       )}
 
-      <p className="max-w-lg text-center text-muted-foreground text-xs w-full">
-        Click a player to see their info and actions.
-      </p>
-
-      <div className="border max-w-lg rounded w-full">
-        <CustomTable
-          table={table}
-          activeRowId={openId}
-          onRowClick={(row) =>
-            setOpenId((prev) => (prev === row.accountId ? null : row.accountId))
-          }
-        />
-      </div>
+      <Card className="overflow-hidden w-full">
+        <CardHeader className="border-b p-4 space-y-2">
+          <div className="flex flex-wrap gap-2 items-center w-full">
+            <div className="flex-1 min-w-36">
+              <CustomSearch
+                table={table}
+                placeholder="Search incoming..."
+              />
+            </div>
+            <Button
+              size="sm"
+              variant={armed === 'accept' ? 'default' : 'secondary'}
+              className="gap-1.5 h-10 shrink-0"
+              disabled={buttonsDisabled}
+              onClick={handleRespondAll('accept')}
+            >
+              {running === 'accept' && (
+                <UpdateIcon className="animate-spin size-4" />
+              )}
+              {armed === 'accept' ? `Confirm (${data.length})` : 'Accept all'}
+            </Button>
+            <Button
+              size="sm"
+              variant={armed === 'decline' ? 'destructive' : 'secondary'}
+              className="gap-1.5 h-10 shrink-0"
+              disabled={buttonsDisabled}
+              onClick={handleRespondAll('decline')}
+            >
+              {running === 'decline' && (
+                <UpdateIcon className="animate-spin size-4" />
+              )}
+              {armed === 'decline' ? `Confirm (${data.length})` : 'Decline all'}
+            </Button>
+          </div>
+          <p className="text-muted-foreground text-xs">
+            Click a player to view details and actions.
+          </p>
+        </CardHeader>
+        <CardContent className="p-0">
+          <CustomTable
+            table={table}
+            activeRowId={openId}
+            hideHeader
+            onRowClick={(row) =>
+              setOpenId((prev) =>
+                prev === row.accountId ? null : row.accountId,
+              )
+            }
+          />
+        </CardContent>
+      </Card>
 
       <CustomTablePagination
         table={table}

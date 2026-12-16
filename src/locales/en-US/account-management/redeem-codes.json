@@ -1,5 +1,5 @@
 {
-  "description": "Redeem codes on each selected accounts.",
+  "description": "Redeem codes for the selected accounts.",
   "form": {
     "input": {
       "placeholder": "Set codes to redeem (use newline)."

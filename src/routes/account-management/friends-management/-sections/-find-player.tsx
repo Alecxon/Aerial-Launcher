@@ -4,6 +4,7 @@ import { UpdateIcon } from '@radix-ui/react-icons'
 import { useEffect, useState } from 'react'
 
 import { Button } from '../../../../components/ui/button'
+import { Card, CardContent } from '../../../../components/ui/card'
 import { Input } from '../../../../components/ui/input'
 
 import { PlayerDetails } from './-player-panel'
@@ -41,44 +42,51 @@ export function FindPlayer() {
   const player = result?.player ?? null
 
   return (
-    <div className="border max-w-lg p-4 rounded space-y-3 w-full">
-      <p className="font-semibold text-sm">Find player</p>
-      <form
-        className="flex gap-2"
-        onSubmit={(event) => {
-          event.preventDefault()
-          handleSearch()
-        }}
-      >
-        <Input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Display name, PSN / Xbox name or Epic ID"
-          disabled={!account}
-        />
-        <Button
-          type="submit"
-          size="sm"
-          variant="secondary"
-          className="h-10 shrink-0"
-          disabled={!account || !query.trim() || searching}
+    <Card className="w-full">
+      <CardContent className="p-4 space-y-3">
+        <form
+          className="flex gap-2"
+          onSubmit={(event) => {
+            event.preventDefault()
+            handleSearch()
+          }}
         >
-          {searching ? <UpdateIcon className="animate-spin size-4" /> : 'Search'}
-        </Button>
-      </form>
+          <Input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search by display name or Account ID"
+            disabled={!account}
+          />
+          <Button
+            type="submit"
+            size="sm"
+            variant="secondary"
+            className="h-10 shrink-0"
+            disabled={!account || !query.trim() || searching}
+          >
+            {searching ? (
+              <UpdateIcon className="animate-spin size-4" />
+            ) : (
+              'Search'
+            )}
+          </Button>
+        </form>
 
-      {!account && (
-        <p className="text-muted-foreground text-xs">Select an account first.</p>
-      )}
+        {!account && (
+          <p className="text-center text-muted-foreground text-xs">
+            Select an account above first.
+          </p>
+        )}
 
-      {result?.error && !player && (
-        <p className="text-destructive text-sm">{result.error}</p>
-      )}
+        {result?.error && !player && (
+          <p className="text-destructive text-sm">{result.error}</p>
+        )}
 
-      <PlayerDetails
-        result={result}
-        setResult={setResult}
-      />
-    </div>
+        <PlayerDetails
+          result={result}
+          setResult={setResult}
+        />
+      </CardContent>
+    </Card>
   )
 }

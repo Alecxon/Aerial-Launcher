@@ -261,7 +261,7 @@ function Content() {
 
   return (
     <div className="flex flex-grow">
-      <div className="flex flex-col gap-4 items-center max-w-[1680px] mx-auto px-4 md:px-6 py-4 w-full">
+      <div className="flex flex-col gap-4 items-center py-4 w-full">
         <Card className="max-w-3xl w-full">
           <CardHeader className="border-b">
             <CardDescription>

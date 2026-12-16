@@ -1,5 +1,5 @@
 {
-  "description": "V-Bucks information on each selected accounts.",
+  "description": "Check V-Bucks information for the selected accounts.",
   "form": {
     "submit-button": "Show Information"
   },

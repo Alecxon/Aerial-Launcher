@@ -1,6 +1,7 @@
 {
+  "description": "Save or refetch the current Save the World world info JSON data.",
   "form": {
-    "save": "Save On Local",
+    "save": "Save Locally",
     "refetch": "Refetch Data"
   },
   "search": {

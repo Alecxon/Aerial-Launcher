@@ -37,7 +37,7 @@ export const Route = createRoute({
 })
 
 function GamesLauncherPage() {
-  const { t } = useTranslation(['games-launcher', 'general'])
+  const { t } = useTranslation(['games-launcher', 'general', 'sidebar'])
   const { selected } = useGetSelectedAccount()
   const storedEpicGamesDir = useSettingsStore(
     useShallow((state) => state.epicGamesDir),
@@ -148,12 +148,18 @@ function GamesLauncherPage() {
           <HomeBreadcrumb />
           <BreadcrumbSeparator />
           <BreadcrumbItem>
+            <BreadcrumbPage>
+              {t('advanced-mode.title', { ns: 'sidebar' })}
+            </BreadcrumbPage>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
             <BreadcrumbPage>{t('title')}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
 
-      <Card className="w-full">
+      <Card className="max-w-lg mx-auto w-full">
         <CardHeader className="border-b">
           <CardDescription>{t('description')}</CardDescription>
         </CardHeader>

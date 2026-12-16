@@ -1,10 +1,11 @@
 {
+  "description": "Generate a direct login link to open Epic Games account settings.",
   "form": {
     "generate-button": "Generate Link",
     "open-button": "<0>Open Account Settings</0> <1 />"
   },
   "notifications": {
-    "clipboard": "Link has been copied into clipboard",
+    "clipboard": "Link generated and copied to the clipboard",
     "success": "Epic Games settings link has been generated",
     "error": "An error occurred while processing your request"
   }

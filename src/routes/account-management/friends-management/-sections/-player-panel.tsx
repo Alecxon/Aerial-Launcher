@@ -424,19 +424,15 @@ export function BulkActionButton({
   }
 
   return (
-    <div className="flex justify-center max-w-lg w-full">
-      <Button
-        size="sm"
-        variant={armed ? 'destructive' : 'secondary'}
-        className="gap-1.5"
-        disabled={!account || count <= 0 || isLoading || running}
-        onClick={handleClick}
-      >
-        {running && <UpdateIcon className="animate-spin size-4" />}
-        {armed
-          ? `Confirm: ${label.toLowerCase()} (${count})`
-          : `${label} (${count})`}
-      </Button>
-    </div>
+    <Button
+      size="sm"
+      variant={armed ? 'destructive' : 'secondary'}
+      className="gap-1.5 h-10 shrink-0"
+      disabled={!account || count <= 0 || isLoading || running}
+      onClick={handleClick}
+    >
+      {running && <UpdateIcon className="animate-spin size-4" />}
+      {armed ? `Confirm (${count})` : label}
+    </Button>
   )
 }

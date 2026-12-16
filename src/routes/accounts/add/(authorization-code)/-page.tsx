@@ -8,17 +8,10 @@ import {
 } from '../../../../config/fortnite/links'
 
 import { InputSecret } from '../../../../components/ui/extended/form/input-secret'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '../../../../components/ui/accordion'
 import { Button } from '../../../../components/ui/button'
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
 } from '../../../../components/ui/card'
@@ -35,93 +28,62 @@ import { useHandlers } from '../-hooks'
 import { useSetupForm } from './-hooks'
 
 import { whatIsThis } from '../../../../lib/callbacks'
+import { toast } from '../../../../lib/notifications'
 
 export function AuthorizationCodePage() {
   const { t } = useTranslation(['accounts', 'general'])
 
-  const { goToAuthorizationCodeURL, goToEpicGamesLogin } = useHandlers()
+  const { goToAuthorizationCodeURL } = useHandlers()
   const { form, isSubmitting, onSubmit } = useSetupForm()
 
   return (
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="max-w-sm w-full"
+        className="max-w-lg w-full"
       >
         <Card className="w-full">
-          <CardHeader className="pt-0">
-            <Accordion type="multiple">
-              <AccordionItem value="how-to-get">
-                <AccordionTrigger>
-                  {t('auth-code.guide.title')}
-                </AccordionTrigger>
-                <AccordionContent className="space-y-2">
-                  <CardDescription>
-                    <Trans
-                      ns="accounts"
-                      i18nKey="auth-code.guide.steps.1"
-                      values={{
-                        url: epicGamesLoginURL,
-                      }}
-                    >
-                      <span className="font-bold">Step 1:</span> You must
-                      sign in to your Epic Games account:{' '}
-                      <a
-                        href={epicGamesLoginURL}
-                        className="font-medium text-primary underline-offset-4 hover:underline"
-                        title={epicGamesLoginURL}
-                        onClick={goToEpicGamesLogin}
-                        onAuxClick={whatIsThis()}
-                      >
-                        {epicGamesLoginURL}
-                      </a>
-                    </Trans>
-                  </CardDescription>
-                  <CardDescription>
-                    <Trans
-                      ns="accounts"
-                      i18nKey="auth-code.guide.steps.2"
-                    >
-                      <span className="font-bold">Step 2:</span> Click on{' '}
-                      <a
-                        href={epicGamesAuthorizationCodeURL}
-                        className="font-medium text-primary underline-offset-4 hover:underline"
-                        title={epicGamesAuthorizationCodeURL}
-                        onClick={goToAuthorizationCodeURL}
-                        onAuxClick={whatIsThis()}
-                      >
-                        this link
-                      </a>{' '}
-                      or in button below, this will be open a new tab in
-                      your browser with a json response with your
-                      authorization code:
-                    </Trans>
-                  </CardDescription>
-                  <pre className="border p-2 text-xs">
-                    <>
-                      {JSON.stringify(
-                        {
-                          redirectUrl: '.../?code=COPY_THIS',
-                          authorizationCode: 'COPY_THIS',
-                          exchangeCode: null,
-                          sid: null,
-                          ssoV2Enabled: true,
-                        },
-                        null,
-                        2
-                      )}
-                    </>
-                  </pre>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
+          <CardHeader className="border-b">
+            <ol className="list-decimal list-inside space-y-1.5 text-muted-foreground text-xs">
+              <li>
+                Sign in to your Epic Games account at{' '}
+                <span className="font-medium text-foreground select-all">
+                  {epicGamesLoginURL}
+                </span>
+                .
+              </li>
+              <li>
+                Click{' '}
+                <span className="font-medium text-foreground">Get Code</span>{' '}
+                below to open a browser tab with a JSON response.
+              </li>
+              <li>
+                Copy the{' '}
+                <code className="bg-muted px-1 py-0.5 rounded">
+                  authorizationCode
+                </code>{' '}
+                value, paste it below, and click{' '}
+                <span className="font-medium text-foreground">Login</span>.
+              </li>
+            </ol>
+            <pre className="bg-muted/30 border font-mono mt-1.5 overflow-x-auto px-2.5 py-1.5 rounded-md text-muted-foreground text-[11px] leading-snug">
+              {'{\n'}
+              {'  "redirectUrl": ".../?code='}
+              <span className="font-semibold text-primary">COPY_THIS</span>
+              {'",\n'}
+              {'  "authorizationCode": "'}
+              <span className="font-semibold text-primary">COPY_THIS</span>
+              {'",\n'}
+              {'  ...\n'}
+              {'}'}
+            </pre>
           </CardHeader>
-          <CardContent className="grid gap-4">
+          <CardContent className="grid gap-4 pt-6">
             <FormField
               control={form.control}
               name="code"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="grid gap-2 space-y-0">
                   <FormLabel>
                     {t('form.credentials.login.label', {
                       ns: 'general',
@@ -147,16 +109,23 @@ export function AuthorizationCodePage() {
               disabled={isSubmitting}
             />
           </CardContent>
-          <CardFooter className="space-x-6">
+          <CardFooter className="gap-2.5">
             <Button
-              variant="ghost"
+              variant="secondary"
               className="space-x-1 w-full"
               asChild
             >
               <a
                 href={epicGamesAuthorizationCodeURL}
-                title={epicGamesAuthorizationCodeURL}
+                title="Click to open, right-click to copy link"
                 onClick={goToAuthorizationCodeURL}
+                onContextMenu={(event) => {
+                  event.preventDefault()
+                  window.navigator.clipboard
+                    .writeText(epicGamesAuthorizationCodeURL)
+                    .then(() => toast('Link copied to the clipboard'))
+                    .catch(() => {})
+                }}
                 onAuxClick={whatIsThis()}
               >
                 <Trans

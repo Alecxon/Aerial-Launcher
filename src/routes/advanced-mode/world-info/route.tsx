@@ -26,7 +26,13 @@ import {
   BreadcrumbSeparator,
 } from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
-import { Card, CardContent, CardFooter } from '../../../components/ui/card'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+} from '../../../components/ui/card'
 import { Input } from '../../../components/ui/input'
 // import { Switch } from '../../../components/ui/switch'
 import { GoToTop } from '../../../components/go-to-top'
@@ -96,75 +102,80 @@ function Content() {
 
       <div className="flex flex-grow">
         <div className="flex items-center justify-center w-full">
-          <div className="max-w-lg w-full">
-            <div
-              className="border flex mb-10 mt-5 mx-auto rounded w-80"
-              id="form-current-world-info-container"
-            >
-              <div className="bg-muted-foreground/5 flex flex-col justify-center py-4 w-1/2">
-                <div className="flex flex-shrink-0 justify-center mb-2 pl-2 pr-3">
+          <div className="max-w-lg space-y-5 w-full">
+            <Card id="form-current-world-info-container">
+              <CardHeader className="border-b">
+                <CardDescription>
+                  {t('world-info.description', {
+                    defaultValue:
+                      'Save or refetch the current Save the World world info JSON data.',
+                  })}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-4 pt-5">
+                <div className="bg-muted/30 border flex gap-3 items-center px-3 py-2.5 rounded-md">
                   {!isFetching && currentData.value ? (
                     <FileJson
-                      className="stroke-muted-foreground"
-                      size={32}
+                      className="shrink-0 stroke-muted-foreground"
+                      size={24}
                     />
                   ) : isFetching ? (
                     <FileSearch2
-                      className="stroke-muted-foreground"
-                      size={32}
+                      className="shrink-0 stroke-muted-foreground"
+                      size={24}
                     />
                   ) : (
                     <FileWarning
-                      className="stroke-muted-foreground"
-                      size={32}
+                      className="shrink-0 stroke-muted-foreground"
+                      size={24}
                     />
                   )}
-                </div>
-                <div className="text-center">
-                  <div className="font-bold leading-5 mb-1 text-balance text-lg">
-                    {currentData.value ? currentData.date : 'N/A'}
+                  <div className="min-w-0">
+                    <div className="font-semibold text-sm truncate">
+                      {currentData.value ? currentData.date : 'N/A'}
+                    </div>
+                    <div className="text-muted-foreground text-xs uppercase">
+                      {t('current', {
+                        ns: 'general',
+                      })}
+                    </div>
                   </div>
-                  <div className="font-medium text-muted-foreground text-xs uppercase">
-                    {t('current', {
-                      ns: 'general',
-                    })}
-                  </div>
                 </div>
-              </div>
-              <div className="flex flex-col gap-2 justify-center p-2 w-1/2">
-                <Button
-                  type="button"
-                  className="gap-1 h-auto px-0 py-2 text-xs"
-                  onClick={handleSave(currentData.date)}
-                  disabled={isFetching || !currentData.value || isSaving}
-                >
-                  {isSaving ? (
-                    <UpdateIcon className="animate-spin h-4" />
-                  ) : (
-                    <>
-                      <Save size={16} />
-                      {t('world-info.form.save')}
-                    </>
-                  )}
-                </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  className="gap-1 h-auto px-0 py-2 text-xs"
-                  onClick={handleRefetch}
-                  disabled={isFetching || isSaving}
-                >
-                  {isFetching ? (
-                    <UpdateIcon className="animate-spin h-4" />
-                  ) : (
-                    <>
-                      <CloudDownload size={16} />
-                      {t('world-info.form.refetch')}
-                    </>
-                  )}
-                </Button>
-              </div>
-            </div>
+                <div className="gap-2.5 grid grid-cols-1 sm:grid-cols-2">
+                  <Button
+                    type="button"
+                    className="gap-1.5 w-full"
+                    onClick={handleSave(currentData.date)}
+                    disabled={isFetching || !currentData.value || isSaving}
+                  >
+                    {isSaving ? (
+                      <UpdateIcon className="animate-spin h-4" />
+                    ) : (
+                      <>
+                        <Save size={15} />
+                        {t('world-info.form.save')}
+                      </>
+                    )}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="gap-1.5 w-full"
+                    onClick={handleRefetch}
+                    disabled={isFetching || isSaving}
+                  >
+                    {isFetching ? (
+                      <UpdateIcon className="animate-spin h-4" />
+                    ) : (
+                      <>
+                        <CloudDownload size={15} />
+                        {t('world-info.form.refetch')}
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
 
             <div className="mb-5">
               {files.length > 0 ? (

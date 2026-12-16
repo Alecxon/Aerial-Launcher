@@ -8,7 +8,7 @@ import type {
 
 import { CheckIcon, UpdateIcon } from '@radix-ui/react-icons'
 import { createRoute } from '@tanstack/react-router'
-import { ChevronDown, Keyboard, Plus, Trash2 } from 'lucide-react'
+import { ChevronDown, Info, Plus, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -29,7 +29,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from '../../../components/ui/card'
 import { Input } from '../../../components/ui/input'
 import {
@@ -233,7 +232,6 @@ function KeyboardBindingsPage() {
   const { accountsArray } = useGetAccounts()
   const [state, setState] = useState<KeyboardBindingsState | null>(null)
   const [recordingId, setRecordingId] = useState<string | null>(null)
-  const [deleteArmed, setDeleteArmed] = useState<string | null>(null)
 
   useEffect(() => {
     window.electronAPI.keyboardBindingsGet().then(setState)
@@ -253,12 +251,6 @@ function KeyboardBindingsPage() {
       window.electronAPI.keyboardBindingsPause(false)
     }
   }, [])
-
-  useEffect(() => {
-    if (!deleteArmed) return
-    const timeout = setTimeout(() => setDeleteArmed(null), 4_000)
-    return () => clearTimeout(timeout)
-  }, [deleteArmed])
 
   const save = async (
     bindings: Array<KeyboardBinding>,
@@ -310,12 +302,6 @@ function KeyboardBindingsPage() {
   const removeBinding = (id: string) => {
     if (!state) return
 
-    if (deleteArmed !== id) {
-      setDeleteArmed(id)
-      return
-    }
-
-    setDeleteArmed(null)
     save(state.bindings.filter((item) => item.id !== id))
   }
 
@@ -365,17 +351,17 @@ function KeyboardBindingsPage() {
 
   return (
     <div className="flex flex-grow mb-10">
-      <div className="flex justify-center w-full">
-        <Card className="max-w-3xl w-full">
+      <div
+        className={cn(
+          'flex justify-center w-full',
+          state.bindings.length === 0 ? 'items-center' : 'items-start',
+        )}
+      >
+        <Card className="max-w-lg w-full">
           <CardHeader className="border-b">
-            <CardTitle className="flex gap-2 items-center text-lg">
-              <Keyboard className="size-5" />
-              Keyboard Binding
-            </CardTitle>
             <CardDescription>
-              Link a key combination to a launcher action. The shortcuts work
-              everywhere, also while you are in game with Aerial in the
-              background.
+              Assign keyboard shortcuts to launcher actions. Works in-game as
+              long as Aerial is running in the background.
             </CardDescription>
             <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm">
               <label className="flex gap-2 items-center">
@@ -383,7 +369,7 @@ function KeyboardBindingsPage() {
                   checked={state.sound}
                   onCheckedChange={(sound) => save(state.bindings, { sound })}
                 />
-                Play a sound (heard in game)
+                Play sound (heard in-game)
               </label>
               <label className="flex gap-2 items-center">
                 <Switch
@@ -400,8 +386,7 @@ function KeyboardBindingsPage() {
           <CardContent className="pt-6 space-y-3">
             {state.bindings.length === 0 && (
               <p className="text-muted-foreground text-sm">
-                No shortcuts yet. Add one, press the keys you want and choose
-                what it does.
+                No shortcuts yet. Click Add shortcut to create one.
               </p>
             )}
 
@@ -419,7 +404,6 @@ function KeyboardBindingsPage() {
                   state.lastFired?.id === binding.id ? state.lastFired : null
                 }
                 isRecording={recordingId === binding.id}
-                isDeleteArmed={deleteArmed === binding.id}
                 onStartRecording={() => startRecording(binding.id)}
                 onStopRecording={stopRecording}
                 onRecordKey={onRecordKey(binding.id)}
@@ -439,10 +423,12 @@ function KeyboardBindingsPage() {
               Add shortcut
             </Button>
 
-            <p className="text-muted-foreground text-xs">
-              While you record a combination the other shortcuts are paused.
-              A combination used here stops doing anything else on the PC
-              while Aerial is open.
+            <p className="flex gap-1.5 items-start text-muted-foreground text-xs">
+              <Info className="mt-0.5 shrink-0 size-3.5" />
+              <span>
+                Key combinations used here won&apos;t work in other apps while
+                Aerial is open.
+              </span>
             </p>
           </CardContent>
         </Card>
@@ -455,7 +441,6 @@ function BindingRow({
   accounts,
   binding,
   error,
-  isDeleteArmed,
   isRecording,
   lastFired,
   onRecordKey,
@@ -467,7 +452,6 @@ function BindingRow({
   accounts: Array<{ value: string; label: string; data: AccountData }>
   binding: KeyboardBinding
   error?: string
-  isDeleteArmed: boolean
   isRecording: boolean
   lastFired: KeyboardBindingsState['lastFired']
   onRecordKey: (event: ReactKeyboardEvent) => void
@@ -561,14 +545,14 @@ function BindingRow({
         />
         <Button
           type="button"
-          size="sm"
-          variant={isDeleteArmed ? 'destructive' : 'ghost'}
-          className={cn('h-9', !isDeleteArmed && 'px-2')}
+          size="icon"
+          variant="ghost"
+          className="px-0 size-8 text-[#ff6868]/60 hover:text-[#ff6868]"
           onClick={onRemove}
           title="Delete this shortcut"
           aria-label="Delete this shortcut"
         >
-          {isDeleteArmed ? 'Confirm' : <Trash2 className="size-4" />}
+          <Trash2 className="size-4" />
         </Button>
       </div>
 
@@ -684,7 +668,9 @@ function AccountsPicker({
   const chosen = accounts.filter((item) => value.includes(item.value))
   const label =
     chosen.length === 0
-      ? '(choose accounts)'
+      ? single
+        ? 'Select an account'
+        : 'Select accounts'
       : chosen.length === accounts.length && accounts.length > 1
         ? `All accounts (${accounts.length})`
         : chosen.length > 2

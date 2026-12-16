@@ -9,9 +9,9 @@
   },
   "notifications": {
     "generate-code": {
-      "success": "Exchange code has been generated and copied into clipboard",
+      "success": "Exchange code generated and copied to the clipboard",
       "error": "An error has occurred trying generate exchange code, try again later"
     },
-    "clipboard": "Exchange code has been copied into clipboard"
+    "clipboard": "Exchange code copied to the clipboard"
   }
 }

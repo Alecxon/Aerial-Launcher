@@ -12,6 +12,12 @@ import {
   BreadcrumbSeparator,
 } from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+} from '../../../components/ui/card'
 import { Combobox } from '../../../components/ui/extended/combobox'
 // import { Label } from '../../../components/ui/label'
 import {
@@ -81,68 +87,114 @@ function Content() {
   const { getMenuOptionVisibility } =
     useCustomizableMenuSettingsVisibility()
 
+  const hasAnyFriendsData =
+    data.friends.length > 0 ||
+    data.incoming.length > 0 ||
+    data.outgoing.length > 0 ||
+    data.blocklist.length > 0
+
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col gap-5 items-center mb-14 w-full">
-          <div className="max-w-lg space-y-2 w-full">
-            <div className="flex flex-grow gap-5">
-              <Combobox
-                className="max-w-full"
-                emptyPlaceholder={t('form.accounts.no-options', {
-                  ns: 'general',
-                })}
-                emptyContent={t('form.accounts.search-empty', {
-                  ns: 'general',
-                })}
-                placeholder={t('form.accounts.select', {
-                  ns: 'general',
-                })}
-                placeholderSearch={t('form.accounts.placeholder', {
-                  ns: 'general',
-                  context: !getMenuOptionVisibility('showTotalAccounts')
-                    ? 'private'
-                    : undefined,
-                  total: options.length,
-                })}
-                options={options}
-                value={currentSelection}
-                customFilter={customFilter}
-                onChange={onChangeSelections}
-                onSelectItem={onSelectItem}
-                emptyContentClassname="py-6 text-center text-sm"
-                disabled={accountSelectorIsDisabled}
-                disabledItem={accountSelectorIsDisabled}
-                inputSearchIsDisabled={accountSelectorIsDisabled}
-                hideInputSearchWhenOnlyOneOptionIsAvailable
-                hideSelectorOnSelectItem
-              />
-              <Button
-                size="sm"
-                variant="default"
-                onClick={getFriendsSummary}
-                disabled={!selected || isLoading}
-              >
-                Get Friends List
-              </Button>
-            </div>
-          </div>
-
-          <FindPlayer />
+        <div
+          className={cn(
+            'flex flex-col gap-5 items-center w-full',
+            hasAnyFriendsData ? 'mb-14' : 'justify-center',
+          )}
+        >
+          <Card className="max-w-lg w-full">
+            <CardHeader className="border-b">
+              <CardDescription>
+                Manage friends, requests, and blocked players for the selected
+                account.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="pt-6 space-y-4">
+              <div className="flex gap-2 items-center">
+                <div className="flex-1 min-w-0">
+                  <Combobox
+                    className="max-w-full"
+                    emptyPlaceholder={t('form.accounts.no-options', {
+                      ns: 'general',
+                    })}
+                    emptyContent={t('form.accounts.search-empty', {
+                      ns: 'general',
+                    })}
+                    placeholder={t('form.accounts.select', {
+                      ns: 'general',
+                    })}
+                    placeholderSearch={t('form.accounts.placeholder', {
+                      ns: 'general',
+                      context: !getMenuOptionVisibility('showTotalAccounts')
+                        ? 'private'
+                        : undefined,
+                      total: options.length,
+                    })}
+                    options={options}
+                    value={currentSelection}
+                    customFilter={customFilter}
+                    onChange={onChangeSelections}
+                    onSelectItem={onSelectItem}
+                    emptyContentClassname="py-6 text-center text-sm"
+                    disabled={accountSelectorIsDisabled}
+                    disabledItem={accountSelectorIsDisabled}
+                    inputSearchIsDisabled={accountSelectorIsDisabled}
+                    hideInputSearchWhenOnlyOneOptionIsAvailable
+                    hideSelectorOnSelectItem
+                  />
+                </div>
+                <Button
+                  className="shrink-0"
+                  variant="default"
+                  onClick={getFriendsSummary}
+                  disabled={!selected || isLoading}
+                >
+                  Get Friends List
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
 
           <div className="max-w-lg w-full">
             <Tabs
-              className={cn('max-w-lg', '[&_.tab-content]:mt-6')}
+              className={cn('max-w-lg', '[&_.tab-content]:mt-4')}
               defaultValue={'friends'}
             >
-              <div className="flex items-center">
-                <TabsList id="friends-navigation-tab">
-                  <TabsTrigger value={'friends'}>Friends</TabsTrigger>
-                  <TabsTrigger value={'incoming'}>Incoming</TabsTrigger>
-                  <TabsTrigger value={'outgoing'}>Outgoing</TabsTrigger>
-                  <TabsTrigger value={'blocklist'}>Blocklist</TabsTrigger>
-                </TabsList>
-              </div>
+              <TabsList
+                className="flex w-full"
+                id="friends-navigation-tab"
+              >
+                <TabsTrigger
+                  className="flex-auto px-2 text-xs"
+                  value={'friends'}
+                >
+                  Friends{data.friends.length > 0 ? ` (${data.friends.length})` : ''}
+                </TabsTrigger>
+                <TabsTrigger
+                  className="flex-auto px-2 text-xs"
+                  value={'incoming'}
+                >
+                  Incoming{data.incoming.length > 0 ? ` (${data.incoming.length})` : ''}
+                </TabsTrigger>
+                <TabsTrigger
+                  className="flex-auto px-2 text-xs"
+                  value={'outgoing'}
+                >
+                  Outgoing{data.outgoing.length > 0 ? ` (${data.outgoing.length})` : ''}
+                </TabsTrigger>
+                <TabsTrigger
+                  className="flex-auto px-2 text-xs"
+                  value={'blocklist'}
+                >
+                  Blocklist{data.blocklist.length > 0 ? ` (${data.blocklist.length})` : ''}
+                </TabsTrigger>
+                <TabsTrigger
+                  className="flex-auto px-2 text-xs"
+                  value={'search'}
+                >
+                  Search
+                </TabsTrigger>
+              </TabsList>
               <TabsContent
                 className="tab-content"
                 value={'friends'}
@@ -166,6 +218,12 @@ function Content() {
                 value={'blocklist'}
               >
                 <BlocklistSection data={data.blocklist} />
+              </TabsContent>
+              <TabsContent
+                className="tab-content"
+                value={'search'}
+              >
+                <FindPlayer />
               </TabsContent>
             </Tabs>
           </div>

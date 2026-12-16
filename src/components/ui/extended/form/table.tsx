@@ -109,43 +109,47 @@ export function CustomTable<Data extends Record<string, unknown>>({
   table,
   onRowClick,
   activeRowId,
+  hideHeader = false,
 }: {
   table: TableDefinition<Data>
   /** Makes rows clickable */
   onRowClick?: (row: Data) => void
   /** Row id highlighted as open */
   activeRowId?: string | null
+  hideHeader?: boolean
 }) {
   return (
     <Table>
-      <TableHeader className="sticky top-0 z-10 bg-muted rounded-t">
-        {table.getHeaderGroups().map((headerGroup) => (
-          <TableRow
-            className={cn(
-              '[&>th:first-child]:w-10',
-              '[&>th:nth-child(2)]:w-44'
-            )}
-            key={headerGroup.id}
-          >
-            {headerGroup.headers.map((header) => {
-              return (
-                <TableHead
-                  className="h-8 p-0"
-                  colSpan={header.colSpan}
-                  key={header.id}
-                >
-                  {header.isPlaceholder
-                    ? null
-                    : flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )}
-                </TableHead>
-              )
-            })}
-          </TableRow>
-        ))}
-      </TableHeader>
+      {!hideHeader && (
+        <TableHeader className="sticky top-0 z-10 bg-muted rounded-t">
+          {table.getHeaderGroups().map((headerGroup) => (
+            <TableRow
+              className={cn(
+                '[&>th:first-child]:w-10',
+                '[&>th:nth-child(2)]:w-44'
+              )}
+              key={headerGroup.id}
+            >
+              {headerGroup.headers.map((header) => {
+                return (
+                  <TableHead
+                    className="h-8 p-0"
+                    colSpan={header.colSpan}
+                    key={header.id}
+                  >
+                    {header.isPlaceholder
+                      ? null
+                      : flexRender(
+                          header.column.columnDef.header,
+                          header.getContext()
+                        )}
+                  </TableHead>
+                )
+              })}
+            </TableRow>
+          ))}
+        </TableHeader>
+      )}
       <TableBody className="">
         {table.getRowModel().rows?.length ? (
           table.getRowModel().rows.map((row, index) => (
@@ -190,14 +194,16 @@ export function CustomTable<Data extends Record<string, unknown>>({
 
 export function CustomSearch<Data extends Record<string, unknown>>({
   isDisabled,
+  placeholder = 'Search...',
   table,
 }: {
   isDisabled?: boolean
+  placeholder?: string
   table: TableDefinition<Data>
 }) {
   return (
     <Input
-      placeholder="Search this list"
+      placeholder={placeholder}
       onChange={(event) =>
         table.setGlobalFilter(String(event.target.value).trim())
       }

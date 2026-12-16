@@ -25,17 +25,25 @@ export function useHandlers() {
         setIsLoading(false)
         setCurrentCode(code)
 
-        toast(
-          status
-            ? t('notifications.success', {
-                name: parseCustomDisplayName(account),
-              })
-            : t('notifications.error'),
-          {
-            duration: status ? 6000 : undefined,
-          }
-        )
-      }
+        if (status && code) {
+          window.navigator.clipboard
+            .writeText(epicGamesAccountSettingsURL(code))
+            .then(() => {
+              toast(t('notifications.clipboard'))
+            })
+            .catch(() => {
+              toast(
+                t('notifications.success', {
+                  name: parseCustomDisplayName(account),
+                }),
+              )
+            })
+
+          return
+        }
+
+        toast(t('notifications.error'))
+      },
     )
 
     return () => {

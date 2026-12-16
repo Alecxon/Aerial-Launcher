@@ -14,6 +14,11 @@ import {
   BreadcrumbSeparator,
 } from '../../../components/ui/breadcrumb'
 import { Button } from '../../../components/ui/button'
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+} from '../../../components/ui/card'
 import { Input } from '../../../components/ui/input'
 import { GoToTop } from '../../../components/go-to-top'
 
@@ -22,7 +27,6 @@ import {
   EULAAccountStatus,
 } from '../../../state/accounts/eula'
 
-import { useCustomizableMenuSettingsVisibility } from '../../../hooks/settings'
 import { useEULAActions } from './-hooks'
 
 import { whatIsThis } from '../../../lib/callbacks'
@@ -62,82 +66,51 @@ function Content() {
 
   const {
     accounts,
-    accountsArray,
     data,
-    searchValue,
     handleCopyUrl,
     handleVerifyById,
-    onChangeSearchValue,
   } = useEULAActions()
-  // const { scrollToTopButtonIsVisible, scrollButtonOnClick } =
-  //   useScrollToTop()
-  const { getMenuOptionVisibility } =
-    useCustomizableMenuSettingsVisibility()
 
   return (
     <>
       <div className="flex flex-grow">
-        <div className="flex flex-col max-w-lg mx-auto w-full">
-          <section
-            className="border-l-8 mb-5 px-2 pt-1 text-sm"
+        <div className="flex flex-col gap-5 max-w-lg mx-auto w-full">
+          <Card
+            className="w-full"
             id="gtk-eula"
           >
-            <h2 className="font-bold text-muted-foreground">
-              {t('eula.good-to-know', {
-                ns: 'account-management',
-              })}
-            </h2>
-            <p className="text-muted-foreground">
-              <Trans
-                ns="account-management"
-                i18nKey="eula.link"
-                values={{
-                  link: 'https://www.epicgames.com/account/eula-history',
-                }}
-              >
-                You can go to{' '}
-                <a
-                  href="https://www.epicgames.com/account/eula-history"
-                  className="font-bold text-primary"
-                  onClick={(event) => {
-                    event.preventDefault()
-                    window.electronAPI.openExternalURL(
-                      'https://www.epicgames.com/account/eula-history'
-                    )
+            <CardHeader>
+              <CardDescription>
+                <Trans
+                  ns="account-management"
+                  i18nKey="eula.link"
+                  values={{
+                    link: 'https://www.epicgames.com/account/eula-history',
                   }}
-                  onAuxClick={whatIsThis()}
                 >
-                  https://www.epicgames.com/account/eula-history
-                </a>{' '}
-                and click the "I Agree" button at the bottom of the page:
-              </Trans>
-            </p>
-            <img
-              src={eulaHistoryImg}
-              className="mt-2"
-            />
-          </section>
-
-          {accountsArray.length > 1 && (
-            <div className="flex gap-3 items-center mb-5">
-              <Input
-                // placeholder={
-                //   getMenuOptionVisibility('showTotalAccounts')
-                //     ? `Search on ${accounts.length} accounts...`
-                //     : 'Search on your accounts'
-                // }
-                placeholder={t('form.accounts.placeholder', {
-                  ns: 'general',
-                  context: !getMenuOptionVisibility('showTotalAccounts')
-                    ? 'private'
-                    : undefined,
-                  total: accounts.length,
-                })}
-                value={searchValue}
-                onChange={onChangeSearchValue}
+                  You can go to{' '}
+                  <a
+                    href="https://www.epicgames.com/account/eula-history"
+                    className="font-medium text-primary hover:underline"
+                    onClick={(event) => {
+                      event.preventDefault()
+                      window.electronAPI.openExternalURL(
+                        'https://www.epicgames.com/account/eula-history',
+                      )
+                    }}
+                    onAuxClick={whatIsThis()}
+                  >
+                    https://www.epicgames.com/account/eula-history
+                  </a>{' '}
+                  and click the "I Agree" button at the bottom of the page:
+                </Trans>
+              </CardDescription>
+              <img
+                src={eulaHistoryImg}
+                className="border mt-2 rounded"
               />
-            </div>
-          )}
+            </CardHeader>
+          </Card>
 
           {accounts.length > 0 ? (
             <section className="flex flex-col gap-2 mb-10 w-full">

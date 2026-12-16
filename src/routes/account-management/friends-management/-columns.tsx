@@ -114,15 +114,29 @@ function friendsSinceColumn<
         return <div className="pr-4 text-muted-foreground text-right">-</div>
       }
 
+      const shortDate = date.toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      })
+      const fullDate = date.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      })
+      const fullTime = date.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      })
+
       return (
         <div
-          className="flex flex-col items-end pr-4 py-1"
-          title={date.toLocaleString()}
+          className="pr-4 py-1 text-muted-foreground text-right text-xs whitespace-nowrap"
+          title={`${fullDate} · ${fullTime}`}
         >
-          <span>{duration}</span>
-          <span className="text-muted-foreground text-xs">
-            {date.toLocaleDateString()}
-          </span>
+          {shortDate}
         </div>
       )
     },

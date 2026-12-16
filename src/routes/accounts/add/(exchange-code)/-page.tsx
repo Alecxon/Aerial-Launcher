@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { exampleCode } from '../../../../config/constants/examples'
 
 import { InputSecret } from '../../../../components/ui/extended/form/input-secret'
-import { SeparatorWithTitle } from '../../../../components/ui/extended/separator'
 import { Button } from '../../../../components/ui/button'
 import {
   Card,
@@ -30,22 +29,11 @@ export function ExchangeCodePage() {
   const { form, isSubmitting, selected, onSubmit } = useSetupForm()
 
   return (
-    <div className="flex flex-col gap-8 justify-center max-w-sm w-full">
-      {selected && (
-        <>
-          <GenerateExchangeCodePage />
-          <SeparatorWithTitle>
-            {t('separators.or', {
-              ns: 'general',
-            })}
-          </SeparatorWithTitle>
-        </>
-      )}
-
+    <div className="flex flex-col gap-4 justify-center max-w-lg w-full">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="max-w-sm w-full"
+          className="w-full"
         >
           <Card className="w-full">
             <CardContent className="grid gap-4 pt-6">
@@ -53,7 +41,7 @@ export function ExchangeCodePage() {
                 control={form.control}
                 name="code"
                 render={({ field }) => (
-                  <FormItem>
+                  <FormItem className="grid gap-2 space-y-0">
                     <FormLabel>
                       {t('form.credentials.login.label', {
                         ns: 'general',
@@ -97,6 +85,8 @@ export function ExchangeCodePage() {
           </Card>
         </form>
       </Form>
+
+      {selected && <GenerateExchangeCodePage />}
     </div>
   )
 }

@@ -1,6 +1,6 @@
 {
-  "description": "Check if this is the user you are looking for and request for their matchmaking information.",
-  "note": "Default path file:",
+  "description": "Look up a player and export their current matchmaking session info.",
+  "note": "Output file path:",
   "form": {
     "recently": {
       "label": "Note: These players are stored temporarily"
@@ -19,7 +19,7 @@
       "updated": "File has been updated successfully"
     },
     "player": {
-      "not-playing": "Specified player is probably not on a mission"
+      "not-playing": "Specified player is probably not in a mission"
     }
   }
 }

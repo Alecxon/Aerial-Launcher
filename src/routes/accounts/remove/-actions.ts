@@ -6,10 +6,6 @@ import { useShallow } from 'zustand/react/shallow'
 import { useTranslation } from 'react-i18next'
 
 import { useGetAutomationActions } from '../../../hooks/stw-operations/automation'
-import {
-  useGetSaveQuestsActions,
-  useGetSaveQuestsData,
-} from '../../../hooks/stw-operations/save-quests'
 import { useGetAutoPinUrnActions } from '../../../hooks/stw-operations/urns'
 import {
   useGetSelectedAccount,
@@ -24,7 +20,6 @@ import {
   useKickAllPartySelectorStore,
   useLeavePartySelectorStore,
 } from '../../../state/stw-operations/party'
-import { useSaveQuestsStore } from '../../../state/stw-operations/save-quests'
 import { useXPBoostsFormStore } from '../../../state/stw-operations/xpboosts/forms/consume-personal'
 
 import { toast } from '../../../lib/notifications'
@@ -32,12 +27,6 @@ import { parseCustomDisplayName } from '../../../lib/utils'
 
 function useClearForms() {
   const homebaseNameForm = useHomebaseNameStore(
-    useShallow((state) => ({
-      accounts: state.accounts,
-      updateAccounts: state.updateAccounts,
-    }))
-  )
-  const saveQuestsForm = useSaveQuestsStore(
     useShallow((state) => ({
       accounts: state.accounts,
       updateAccounts: state.updateAccounts,
@@ -56,7 +45,7 @@ function useClearForms() {
     }))
   )
 
-  return [homebaseNameForm, saveQuestsForm, dailyQuestsForm, xpBoostsForm]
+  return [homebaseNameForm, dailyQuestsForm, xpBoostsForm]
 }
 
 function useClearPartySelectors() {
@@ -92,9 +81,6 @@ export function useHandleRemove() {
   const { removeAccount } = useRemoveSelectedAccount()
 
   const { groupList, registerGroups } = useGetGroups()
-
-  const { selectedAccounts } = useGetSaveQuestsData()
-  const { rawSaveQuestsUpdateAccounts } = useGetSaveQuestsActions()
 
   // Clear forms
   const clearPartySelectors = useClearPartySelectors()
@@ -144,11 +130,6 @@ export function useHandleRemove() {
     removeAccountFromAutoKick(target.accountId)
     removeAccountFromUrns(target.accountId)
     registerGroups(newGroups)
-    rawSaveQuestsUpdateAccounts(
-      selectedAccounts.filter(
-        (accountId) => accountId !== target.accountId
-      )
-    )
 
     window.electronAPI.autoPinUrnsRemove(target.accountId)
     window.electronAPI.onRemoveAccount(target.accountId)

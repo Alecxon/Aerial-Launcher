@@ -1,4 +1,5 @@
 import { UpdateIcon } from '@radix-ui/react-icons'
+import { Info } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { InputSecret } from '../../../../components/ui/extended/form/input-secret'
@@ -28,7 +29,7 @@ export function DeviceAuthPage() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="max-w-sm w-full"
+        className="max-w-lg w-full"
       >
         <Card className="w-full">
           <CardContent className="grid gap-4 pt-6">
@@ -36,7 +37,7 @@ export function DeviceAuthPage() {
               control={form.control}
               name="accountId"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="grid gap-2 space-y-0">
                   <FormLabel>{t('form.credentials.account-id')}</FormLabel>
                   <FormControl>
                     <InputSecret inputProps={field} />
@@ -50,7 +51,7 @@ export function DeviceAuthPage() {
               control={form.control}
               name="deviceId"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="grid gap-2 space-y-0">
                   <FormLabel>{t('form.credentials.device-id')}</FormLabel>
                   <FormControl>
                     <InputSecret inputProps={field} />
@@ -64,7 +65,7 @@ export function DeviceAuthPage() {
               control={form.control}
               name="secret"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="grid gap-2 space-y-0">
                   <FormLabel>{t('form.credentials.secret')}</FormLabel>
                   <FormControl>
                     <InputSecret inputProps={field} />
@@ -75,7 +76,7 @@ export function DeviceAuthPage() {
               disabled={isSubmitting}
             />
           </CardContent>
-          <CardFooter>
+          <CardFooter className="flex-col gap-3">
             <Button
               type="submit"
               className="w-full"
@@ -87,6 +88,10 @@ export function DeviceAuthPage() {
                 t('actions.login')
               )}
             </Button>
+            <p className="flex gap-1.5 items-start text-muted-foreground text-xs w-full">
+              <Info className="mt-0.5 shrink-0 size-3.5" />
+              <span>Must be created with the Fortnite Android client.</span>
+            </p>
           </CardFooter>
         </Card>
       </form>

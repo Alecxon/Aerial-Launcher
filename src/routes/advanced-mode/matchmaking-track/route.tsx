@@ -2,7 +2,7 @@ import type { MouseEventHandler } from 'react'
 
 import { UpdateIcon } from '@radix-ui/react-icons'
 import { createRoute } from '@tanstack/react-router'
-import { ExternalLink } from 'lucide-react'
+import { Copy, ExternalLink } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { stwNewsProfileURL } from '../../../config/fortnite/links'
@@ -16,8 +16,6 @@ import {
 } from '../../stw-operations/xpboosts/route'
 
 import { HomeBreadcrumb } from '../../../components/navigations/breadcrumb/home'
-import { Combobox } from '../../../components/ui/extended/combobox'
-import { SeparatorWithTitle } from '../../../components/ui/extended/separator'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -34,6 +32,12 @@ import {
 } from '../../../components/ui/card'
 import { Input } from '../../../components/ui/input'
 import { Label } from '../../../components/ui/label'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '../../../components/ui/tooltip'
 
 import { useSearchUser } from '../../stw-operations/xpboosts/-hooks'
 
@@ -49,6 +53,7 @@ import {
   extractXPBoosts,
 } from '../../../lib/parsers/query-profile'
 import { whatIsThis } from '../../../lib/callbacks'
+import { toast } from '../../../lib/notifications'
 
 export const Route = createRoute({
   getParentRoute: () => RootRoute,
@@ -105,7 +110,6 @@ function Content() {
     isLoading,
     options,
     autoCompletePlayer,
-    customFilter,
     handleSave,
   } = useCurrentActions({
     searchedUser,
@@ -137,67 +141,11 @@ function Content() {
               <CardDescription>
                 {t('matchmaking-track.description')}
               </CardDescription>
-              {path && (
-                <CardDescription className="border-l-4 pl-2 space-y-1">
-                  <span>{t('matchmaking-track.note')}</span>
-                  <span className="bg-muted/20 block px-2 py-1 rounded">
-                    {path}
-                  </span>
-                </CardDescription>
-              )}
             </CardHeader>
             <CardContent className="pt-6 px-0 space-y-4">
-              <div className="grid gap-4 px-6">
-                <div className="space-y-2">
-                  <Label
-                    className="text-muted-foreground text-sm"
-                    htmlFor="global-input-recently-players"
-                  >
-                    {t('matchmaking-track.form.recently.label')}
-                  </Label>
-                  <Combobox
-                    className="max-w-full"
-                    emptyPlaceholder={t(
-                      'form.player.recently.empty-placeholder',
-                      {
-                        ns: 'general',
-                      }
-                    )}
-                    emptyContent={t('form.player.search-empty')}
-                    placeholder={t(
-                      'form.player.recently.select-placeholder',
-                      {
-                        ns: 'general',
-                      }
-                    )}
-                    placeholderSearch={t(
-                      'form.player.recently.search-placeholder',
-                      {
-                        ns: 'general',
-                        total: options.length,
-                      }
-                    )}
-                    options={options}
-                    value={[]}
-                    customFilter={customFilter}
-                    onChange={() => {}}
-                    onSelectItem={autoCompletePlayer}
-                    emptyContentClassname="py-6 text-center text-sm"
-                    disabled={searchUserIsSubmitting}
-                    disabledItem={searchUserIsSubmitting}
-                    inputSearchIsDisabled={searchUserIsSubmitting}
-                    hideSelectorOnSelectItem
-                  />
-                </div>
-
-                <SeparatorWithTitle>
-                  {t('separators.or', {
-                    ns: 'general',
-                  })}
-                </SeparatorWithTitle>
-
+              <div className="grid gap-3 px-6">
                 <form
-                  className="space-y-2"
+                  className="grid gap-2"
                   onSubmit={(event) => {
                     event.preventDefault()
 
@@ -242,6 +190,25 @@ function Content() {
                     </Button>
                   </div>
                 </form>
+
+                {options.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 items-center text-xs">
+                    <span className="text-muted-foreground">Recent:</span>
+                    {options.map((player) => (
+                      <Button
+                        key={player.value}
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        className="h-6 px-2 text-xs"
+                        disabled={searchUserIsSubmitting}
+                        onClick={() => autoCompletePlayer(player.value)}
+                      >
+                        {player.label}
+                      </Button>
+                    ))}
+                  </div>
+                )}
 
                 {searchedUser &&
                   !searchedUser.success &&
@@ -343,9 +310,9 @@ function Content() {
                     </div>
                   </div>
 
-                  <div className="mt-5 text-center">
+                  <div className="flex gap-2 mt-5">
                     <Button
-                      className="px-1 w-48"
+                      className="flex-1"
                       onClick={handleSave(searchedUser.data.lookup.id)}
                       disabled={searchUserIsSubmitting}
                     >
@@ -357,6 +324,39 @@ function Content() {
                         </span>
                       )}
                     </Button>
+                    {path && (
+                      <TooltipProvider delayDuration={150}>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button
+                              type="button"
+                              size="icon"
+                              variant="outline"
+                              className="shrink-0"
+                              onClick={() => {
+                                navigator.clipboard.writeText(path)
+                                toast('Output file path copied')
+                              }}
+                              aria-label={t('matchmaking-track.note')}
+                            >
+                              <Copy size={16} />
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent
+                            side="top"
+                            align="end"
+                            className="max-w-xs space-y-1 text-xs"
+                          >
+                            <p className="font-medium">
+                              {t('matchmaking-track.note')}
+                            </p>
+                            <p className="break-all font-mono text-muted-foreground">
+                              {path}
+                            </p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                    )}
                   </div>
                 </div>
               )}

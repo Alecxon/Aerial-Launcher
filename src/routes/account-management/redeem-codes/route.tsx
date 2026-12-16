@@ -120,9 +120,9 @@ function Content() {
                 disabled={isLoading}
               />
             </CardContent>
-            <CardFooter className="flex gap-6 [&>.action]:max-w-[calc(50%-0.75rem)] [&>.action]:px-2 [&>.action]:w-full">
+            <CardFooter className="gap-2.5 grid grid-cols-2">
               <Button
-                className="action"
+                className="w-full"
                 onClick={handleRedeem}
                 disabled={isDisabledForm}
               >
@@ -135,7 +135,7 @@ function Content() {
                 )}
               </Button>
               <Button
-                className="action"
+                className="w-full"
                 onClick={handleClearForm}
                 variant="secondary"
               >

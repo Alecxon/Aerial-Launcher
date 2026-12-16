@@ -1,4 +1,4 @@
-import { createRoute } from '@tanstack/react-router'
+import { createRoute, useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { useMemo } from 'react'
 
@@ -12,6 +12,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '../../../components/ui/breadcrumb'
+import { Tabs, TabsList, TabsTrigger } from '../../../components/ui/tabs'
 
 import { AuthorizationCodePage } from './(authorization-code)/-page'
 import { DeviceAuthPage } from './(device-auth)/-page'
@@ -25,6 +26,7 @@ export const Route = createRoute({
 
 function ComponentRoute() {
   const { t, i18n } = useTranslation(['accounts', 'sidebar'])
+  const navigate = useNavigate()
 
   const { type } = Route.useParams()
   const availableTypes = useMemo(
@@ -48,10 +50,13 @@ function ComponentRoute() {
         }),
       },
     }),
-    [i18n.language]
+    [i18n.language],
   )
 
-  const currentType = availableTypes[type as keyof typeof availableTypes]
+  const currentKey = (
+    type in availableTypes ? type : 'authorization-code'
+  ) as keyof typeof availableTypes
+  const currentType = availableTypes[currentKey]
 
   return (
     <>
@@ -68,16 +73,46 @@ function ComponentRoute() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>{currentType.title}</BreadcrumbPage>
+            <BreadcrumbPage>
+              {t('accounts.options.add', {
+                ns: 'sidebar',
+                defaultValue: 'Add Account',
+              })}
+            </BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
 
-      <div className="flex flex-grow">
-        <div className="flex items-center justify-center w-full">
-          {currentType.component}
+      <Tabs
+        value={currentKey}
+        onValueChange={(nextType) =>
+          navigate({
+            to: '/accounts/add/$type',
+            params: { type: nextType },
+          })
+        }
+        className="flex flex-col flex-grow gap-4 w-full"
+      >
+        <div className="flex justify-center w-full">
+          <TabsList className="grid grid-cols-3 max-w-lg w-full">
+            <TabsTrigger value="authorization-code">
+              {availableTypes['authorization-code'].title}
+            </TabsTrigger>
+            <TabsTrigger value="exchange-code">
+              {availableTypes['exchange-code'].title}
+            </TabsTrigger>
+            <TabsTrigger value="device-auth">
+              {availableTypes['device-auth'].title}
+            </TabsTrigger>
+          </TabsList>
         </div>
-      </div>
+
+        <div className="flex flex-grow">
+          <div className="flex flex-col items-center w-full">
+            {currentType.component}
+          </div>
+        </div>
+      </Tabs>
     </>
   )
 }

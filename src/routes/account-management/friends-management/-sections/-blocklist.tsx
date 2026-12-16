@@ -9,9 +9,9 @@ import {
 
 import { useState } from 'react'
 
-import { useBlocklistColumns } from '../-columns'
+import { Card, CardContent, CardHeader } from '../../../../components/ui/card'
 
-import { numberWithCommaSeparator } from '../../../../lib/parsers/numbers'
+import { useBlocklistColumns } from '../-columns'
 
 import { BulkActionButton, PlayerPanel } from './-player-panel'
 
@@ -30,28 +30,18 @@ export function BlocklistSection({
     rowId: 'accountId',
   })
 
+  if (data.length === 0) {
+    return (
+      <Card className="w-full">
+        <CardContent className="py-8 text-center text-muted-foreground text-sm">
+          No blocked players.
+        </CardContent>
+      </Card>
+    )
+  }
+
   return (
-    <div className="space-y-5">
-      <div className="leading-none text-center uppercase">
-        Total Blocklist
-        <div className="flex font-bold gap-1 items-center justify-center text-4xl">
-          {numberWithCommaSeparator(data.length)}
-        </div>
-      </div>
-
-      <BulkActionButton
-        action="unblock-all"
-        count={data.length}
-        label="Unblock all"
-      />
-
-      <div className="flex gap-3 items-center max-w-lg w-full">
-        <CustomSearch
-          table={table}
-          isDisabled={data.length <= 0}
-        />
-      </div>
-
+    <div className="space-y-3">
       {openId && (
         <PlayerPanel
           key={openId}
@@ -60,19 +50,36 @@ export function BlocklistSection({
         />
       )}
 
-      <p className="max-w-lg text-center text-muted-foreground text-xs w-full">
-        Click a player to see their info and actions.
-      </p>
-
-      <div className="border max-w-lg rounded w-full">
-        <CustomTable
-          table={table}
-          activeRowId={openId}
-          onRowClick={(row) =>
-            setOpenId((prev) => (prev === row.accountId ? null : row.accountId))
-          }
-        />
-      </div>
+      <Card className="overflow-hidden w-full">
+        <CardHeader className="border-b p-4 space-y-2">
+          <div className="flex gap-2 items-center w-full">
+            <CustomSearch
+              table={table}
+              placeholder="Search blocklist..."
+            />
+            <BulkActionButton
+              action="unblock-all"
+              count={data.length}
+              label="Unblock all"
+            />
+          </div>
+          <p className="text-muted-foreground text-xs">
+            Click a player to view details and actions.
+          </p>
+        </CardHeader>
+        <CardContent className="p-0">
+          <CustomTable
+            table={table}
+            activeRowId={openId}
+            hideHeader
+            onRowClick={(row) =>
+              setOpenId((prev) =>
+                prev === row.accountId ? null : row.accountId,
+              )
+            }
+          />
+        </CardContent>
+      </Card>
 
       <CustomTablePagination
         table={table}

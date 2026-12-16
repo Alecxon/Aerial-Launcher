@@ -1,5 +1,5 @@
 import { Clipboard } from 'lucide-react'
-import { Trans, useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 
 import { InputSecret } from '../../../../components/ui/extended/form/input-secret'
 import { Button } from '../../../../components/ui/button'
@@ -28,21 +28,13 @@ export function GenerateExchangeCodePage() {
 
   return (
     <>
-      <Card className="max-w-sm w-full">
+      <Card className="w-full">
         <CardContent className="grid gap-4 pt-6">
           <CardDescription>
-            <Trans
-              ns="general"
-              i18nKey="account-selected"
-              values={{
-                name: parseCustomDisplayName(selected),
-              }}
-            >
-              Account selected:{' '}
-              <span className="font-bold">
-                {parseCustomDisplayName(selected)}
-              </span>
-            </Trans>
+            Generate an exchange code for{' '}
+            <span className="font-bold">
+              {parseCustomDisplayName(selected)}
+            </span>
           </CardDescription>
           <InputSecret
             buttonProps={{

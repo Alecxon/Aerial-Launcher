@@ -52,6 +52,10 @@ export const Route = createRoute({
             <HomeBreadcrumb />
             <BreadcrumbSeparator />
             <BreadcrumbItem>
+              <BreadcrumbPage>{t('advanced-mode.title')}</BreadcrumbPage>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
               <BreadcrumbPage>{t('explorer-profiles.title')}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>

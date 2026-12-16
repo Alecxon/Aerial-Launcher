@@ -1,7 +1,7 @@
 {
-  "description": "Select an account and manage your devices auth created. User Agent, Creation and Last Access are displayed with information on: Location, IP Address and Date.",
+  "description": "View and manage Device Auths for the selected account, including User Agent, Creation, and Last Access details.",
   "form": {
-    "submit-button": "Request Devices Auth"
+    "submit-button": "Request Device Auths"
   },
   "results": {
     "title": "Devices Found: <1>{{total}}</1>",
